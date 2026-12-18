@@ -1,7 +1,7 @@
 ---
 titulo: Meta Explorer
 resumen: Realidad aumentada para Volvo
-categorias: [software]
+categorias: [software, realidad-virtual]
 cliente: Volvo
 rol: Desarrollador móvil. Hice la animación de explosión e implosión de la pieza automotriz en realidad aumentada.
 tecnologias: [Unity, C#, Vuforia, Blender, FreeCAD]

@@ -12,8 +12,8 @@ const proyectos = defineCollection({
       titulo: z.string(),
       /** Frase corta bajo el título en las tarjetas. */
       resumen: z.string(),
-      /** Para los filtros del Portafolio (NS-25). */
-      categorias: z.array(z.enum(["web", "software", "escolar"])).min(1),
+      /** Para los filtros del Portafolio (NS-25). "escolar" no tiene filtro: solo marca el origen del proyecto. */
+      categorias: z.array(z.enum(["web", "software", "realidad-virtual", "escolar"])).min(1),
       cliente: z.string().optional(),
       rol: z.string(),
       tecnologias: z.array(z.string()),

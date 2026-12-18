@@ -1,7 +1,7 @@
 ---
 titulo: TERVI
 resumen: Terapia física hecha juego
-categorias: [software, escolar]
+categorias: [software, realidad-virtual, escolar]
 rol: Diseño y desarrollo de la aplicación de realidad virtual, con sus entornos y ejercicios interactivos.
 tecnologias: [Unity, rv_allione, Blender]
 equipo: true

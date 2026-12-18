@@ -18,3 +18,19 @@ export async function obtenerDestacados(): Promise<Proyecto[]> {
 }
 
 export const enlaceProyecto = (p: Proyecto) => `/portafolio/${p.id}`;
+
+/** Filtros del Portafolio, en el orden en que se muestran. */
+export const filtros = [
+  { id: "todos", texto: "Todos" },
+  { id: "web", texto: "Web" },
+  { id: "software", texto: "Software" },
+  { id: "realidad-virtual", texto: "Realidad virtual" },
+] as const;
+
+/** Etiqueta corta de la tarjeta: la categoría más específica del proyecto. */
+export function etiquetaProyecto(p: Proyecto): string {
+  const c = p.data.categorias;
+  if (c.includes("realidad-virtual")) return "Realidad virtual";
+  if (c.includes("web")) return "Web";
+  return "Software";
+}

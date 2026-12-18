@@ -1,11 +1,18 @@
 ---
 import SitioLayout from "../layouts/SitioLayout.astro";
-import Proximamente from "../components/Proximamente.astro";
+import CabeceraPagina from "../components/CabeceraPagina.astro";
+import GaleriaProyectos from "../components/portafolio/GaleriaProyectos.astro";
+import PanelCierre from "../components/PanelCierre.astro";
+
+const mensaje = "Hola, vi su portafolio y quiero algo para mi negocio.";
 ---
 
 <SitioLayout
-  title="Trabajo que ya brilla · NetherStudios"
-  mensajeWhatsApp="Hola, vi su portafolio y quiero algo para mi negocio."
+  title="Portafolio · NetherStudios"
+  description="Sitios web, sistemas y proyectos de realidad virtual y aumentada hechos por NetherStudios."
+  mensajeWhatsApp={mensaje}
 >
-  <Proximamente etiqueta="PORTAFOLIO" titulo="Trabajo que ya brilla" />
+  <CabeceraPagina etiqueta="Portafolio" titulo="Trabajo que ya brilla" />
+  <GaleriaProyectos />
+  <PanelCierre titulo="¿Quieres algo así?" texto="Cuéntanos tu idea." mensajeWhatsApp={mensaje} />
 </SitioLayout>

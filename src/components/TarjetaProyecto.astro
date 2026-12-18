@@ -12,12 +12,14 @@ interface Props {
   estilo?: "completa" | "simple";
   /** En "completa" va arriba del título; en "simple", debajo. */
   tipo: string;
+  /** Solo en "simple": categoría en lila arriba del título (Portafolio). */
+  etiqueta?: string;
   href: string;
   /** Imagen importada (se optimiza sola) o ruta en /public. Sin imagen se muestra un fondo de marca. */
   imagen?: ImageMetadata | string;
   alt?: string;
   etiquetas?: string[];
-  proporcion?: "4/3" | "4/5" | "1/1";
+  proporcion?: "4/3" | "4/5" | "3/4" | "1/1";
   /** Carga inmediata para la primera tarjeta visible; las demás cargan al bajar. */
   prioridad?: boolean;
   class?: string;
@@ -27,6 +29,7 @@ const {
   titulo,
   estilo = "completa",
   tipo,
+  etiqueta,
   href,
   imagen,
   alt = "",
@@ -36,7 +39,7 @@ const {
   class: clase,
 } = Astro.props;
 
-const aspecto = { "4/3": "aspect-[4/3]", "4/5": "aspect-[4/5]", "1/1": "aspect-square" }[proporcion];
+const aspecto = { "4/3": "aspect-[4/3]", "4/5": "aspect-[4/5]", "3/4": "aspect-[3/4]", "1/1": "aspect-square" }[proporcion];
 ---
 
 <article class:list={["group relative flex flex-col", estilo === "simple" ? "gap-3 lg:gap-4" : "gap-5", clase]}>
@@ -72,6 +75,7 @@ const aspecto = { "4/3": "aspect-[4/3]", "4/5": "aspect-[4/5]", "1/1": "aspect-s
   {
     estilo === "simple" ? (
       <div class="flex flex-col gap-1">
+        {etiqueta && <p class="mb-1 text-etiqueta font-semibold uppercase text-lila">{etiqueta}</p>}
         <h3 class="text-titulo-3">
           <a href={href} class="text-texto no-underline after:absolute after:inset-0 after:rounded-tarjeta">
             {titulo}
