@@ -1,4 +1,3 @@
-cat > wrangler.jsonc <<'EOF'
 {
   "name": "netherstudios",
   "compatibility_date": "2026-12-17",
@@ -7,5 +6,3 @@ cat > wrangler.jsonc <<'EOF'
     "not_found_handling": "404-page"
   }
 }
-EOF
-echo ".wrangler/" >> .gitignore
