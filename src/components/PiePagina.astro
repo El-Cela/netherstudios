@@ -1,0 +1,61 @@
+---
+import Icono from "./Icono.astro";
+import { sitio, menu, enlaceWhatsApp } from "../config/sitio";
+
+const anio = new Date().getFullYear();
+
+const redes = [
+  { nombre: "Facebook", icono: "facebook", href: sitio.redes.facebook || "#" },
+  { nombre: "TikTok", icono: "tiktok", href: sitio.redes.tiktok || "#" },
+  { nombre: "Correo", icono: "correo", href: `mailto:${sitio.correo}` },
+  { nombre: "WhatsApp", icono: "whatsapp", href: enlaceWhatsApp() },
+] as const;
+---
+
+<footer class="bg-superficie px-7 pb-10 pt-14 text-pequeno lg:px-margen lg:pt-16">
+  <div class="grid gap-10 lg:grid-cols-12 lg:gap-6">
+    <div class="flex flex-col gap-4 lg:col-span-4">
+      <a href="/" class="flex items-center gap-3 text-texto no-underline" aria-label="NetherStudios, inicio">
+        <img src="/brand/netherstudios-isotipo-lila.svg" alt="" width="26" height="38" />
+        <span class="font-titulo text-2xl">Nether</span>
+      </a>
+      <p class="text-tenue">{sitio.descripcionCorta}</p>
+    </div>
+
+    <nav aria-label="Pie de página" class="lg:col-span-3 lg:col-start-6">
+      <ul class="flex flex-wrap gap-x-6 gap-y-3 lg:flex-col">
+        {
+          menu.map((item) => (
+            <li>
+              <a href={item.href} class="text-texto no-underline hover:text-lila">{item.texto}</a>
+            </li>
+          ))
+        }
+        <li><a href="/contacto" class="text-texto no-underline hover:text-lila">Contacto</a></li>
+      </ul>
+    </nav>
+
+    <div class="flex flex-col gap-4 lg:col-span-4 lg:col-start-9 lg:items-end">
+      <ul class="flex gap-3" aria-label="Redes y contacto">
+        {
+          redes.map((r) => (
+            <li>
+              <a
+                href={r.href}
+                aria-label={r.nombre}
+                class="flex size-11 items-center justify-center rounded-full border border-linea text-texto transition-colors hover:border-lila hover:text-lila"
+              >
+                <Icono nombre={r.icono} tamano={20} />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="text-tenue lg:text-right">{sitio.correo}</p>
+    </div>
+  </div>
+
+  <p class="mt-10 border-t border-linea pt-6 text-etiqueta text-tenue">
+    © {anio} NetherStudios · <a href="/aviso-de-privacidad" class="text-tenue underline-offset-4 hover:text-texto">Aviso de privacidad</a>
+  </p>
+</footer>

@@ -1,0 +1,135 @@
+---
+import Icono from "./Icono.astro";
+import { menu, enlaceWhatsApp } from "../config/sitio";
+
+interface Props {
+  mensajeWhatsApp?: string;
+}
+
+const { mensajeWhatsApp } = Astro.props;
+const ruta = Astro.url.pathname.replace(/\/$/, "") || "/";
+const esActual = (href: string) => ruta === href || ruta.startsWith(href + "/");
+---
+
+<header class="relative z-40 border-b border-superficie bg-fondo">
+  <div class="flex h-16 items-center justify-between px-5 lg:h-24 lg:px-margen">
+    <a href="/" class="flex items-center gap-3 text-texto no-underline" aria-label="NetherStudios, inicio">
+      <img src="/brand/netherstudios-isotipo-lila.svg" alt="" width="22" height="32" class="lg:h-[38px] lg:w-[26px]" />
+      <span class="font-titulo text-xl lg:text-2xl">Nether</span>
+    </a>
+
+    <!-- Menú de escritorio -->
+    <nav aria-label="Principal" class="hidden items-center gap-10 lg:flex">
+      {
+        menu.map((item) => (
+          <a
+            href={item.href}
+            aria-current={esActual(item.href) ? "page" : undefined}
+            class:list={[
+              "text-pequeno no-underline transition-colors hover:text-texto",
+              esActual(item.href) ? "border-b border-lila pb-0.5 text-texto" : "text-tenue",
+            ]}
+          >
+            {item.texto}
+          </a>
+        ))
+      }
+      <a
+        href="/contacto#agenda"
+        class="inline-flex min-h-11 items-center rounded-boton border border-tenue px-5 text-pequeno font-semibold text-texto no-underline transition-colors hover:border-texto hover:bg-white/5"
+      >
+        Agenda una llamada
+      </a>
+    </nav>
+
+    <!-- Botón del menú en celular -->
+    <button
+      type="button"
+      class="flex size-11 items-center justify-center rounded-boton border border-linea text-texto lg:hidden"
+      aria-expanded="false"
+      aria-controls="menu-movil"
+      aria-label="Abrir menú"
+      data-menu-boton
+    >
+      <span data-icono-abrir><Icono nombre="menu" tamano={22} grosor={2} /></span>
+      <span data-icono-cerrar class="hidden"><Icono nombre="cerrar" tamano={22} grosor={2} /></span>
+    </button>
+  </div>
+
+  <!-- Panel del menú en celular -->
+  <div
+    id="menu-movil"
+    hidden
+    class="absolute inset-x-0 top-full h-[calc(100dvh-4rem)] overflow-y-auto border-t border-superficie bg-fondo px-7 pb-10 pt-8 lg:hidden"
+  >
+    <nav aria-label="Principal en celular" class="flex flex-col">
+      <a href="/" aria-current={ruta === "/" ? "page" : undefined} class="border-b border-linea py-5 font-titulo text-titulo-3 text-texto no-underline">
+        Inicio
+      </a>
+      {
+        menu.map((item) => (
+          <a
+            href={item.href}
+            aria-current={esActual(item.href) ? "page" : undefined}
+            class:list={[
+              "border-b border-linea py-5 font-titulo text-titulo-3 no-underline",
+              esActual(item.href) ? "text-lila" : "text-texto",
+            ]}
+          >
+            {item.texto}
+          </a>
+        ))
+      }
+      <a href="/contacto" aria-current={esActual("/contacto") ? "page" : undefined} class="border-b border-linea py-5 font-titulo text-titulo-3 text-texto no-underline">
+        Contacto
+      </a>
+    </nav>
+    <div class="mt-10 flex flex-col gap-3">
+      <a
+        href={enlaceWhatsApp(mensajeWhatsApp)}
+        class="flex min-h-13 items-center justify-center gap-2.5 rounded-boton bg-lila font-bold text-fondo no-underline hover:bg-lila-claro"
+      >
+        <Icono nombre="whatsapp" tamano={22} grosor={2} />
+        WhatsApp
+      </a>
+      <a href="/contacto#agenda" class="flex min-h-13 items-center justify-center rounded-boton border border-tenue font-semibold text-texto no-underline">
+        Agenda una llamada
+      </a>
+    </div>
+  </div>
+</header>
+
+<script>
+  const boton = document.querySelector<HTMLButtonElement>("[data-menu-boton]");
+  const panel = document.getElementById("menu-movil");
+
+  if (boton && panel) {
+    const abrirIcono = boton.querySelector("[data-icono-abrir]");
+    const cerrarIcono = boton.querySelector("[data-icono-cerrar]");
+
+    const cambiar = (abierto: boolean) => {
+      boton.setAttribute("aria-expanded", String(abierto));
+      boton.setAttribute("aria-label", abierto ? "Cerrar menú" : "Abrir menú");
+      panel.hidden = !abierto;
+      abrirIcono?.classList.toggle("hidden", abierto);
+      cerrarIcono?.classList.toggle("hidden", !abierto);
+      document.documentElement.classList.toggle("overflow-hidden", abierto);
+      if (abierto) panel.querySelector<HTMLAnchorElement>("a")?.focus();
+    };
+
+    boton.addEventListener("click", () => cambiar(boton.getAttribute("aria-expanded") !== "true"));
+
+    // Escape cierra el menú y regresa el foco al botón
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && boton.getAttribute("aria-expanded") === "true") {
+        cambiar(false);
+        boton.focus();
+      }
+    });
+
+    // Si la ventana crece a tamaño escritorio, el menú móvil se cierra
+    window.matchMedia("(min-width: 1024px)").addEventListener("change", (e) => {
+      if (e.matches) cambiar(false);
+    });
+  }
+</script>

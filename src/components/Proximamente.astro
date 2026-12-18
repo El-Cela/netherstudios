@@ -1,0 +1,15 @@
+---
+// Contenido temporal para las páginas que todavía no se construyen.
+interface Props {
+  etiqueta: string;
+  titulo: string;
+}
+
+const { etiqueta, titulo } = Astro.props;
+---
+
+<section class="flex min-h-[70vh] flex-col justify-center gap-5 px-margen py-seccion">
+  <p class="text-etiqueta font-semibold uppercase text-tenue">{etiqueta}</p>
+  <h1 class="text-titulo-1">{titulo}</h1>
+  <p class="text-destacado text-tenue">Esta página está en construcción.</p>
+</section>

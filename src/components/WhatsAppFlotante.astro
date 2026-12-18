@@ -1,0 +1,18 @@
+---
+import Icono from "./Icono.astro";
+import { enlaceWhatsApp } from "../config/sitio";
+
+interface Props {
+  mensaje?: string;
+}
+
+const { mensaje } = Astro.props;
+---
+
+<a
+  href={enlaceWhatsApp(mensaje)}
+  aria-label="Escríbenos por WhatsApp"
+  class="fixed bottom-5 right-5 z-30 flex size-14 items-center justify-center rounded-full bg-lila text-fondo shadow-brillo transition-colors hover:bg-lila-claro lg:bottom-8 lg:right-8 lg:size-15"
+>
+  <Icono nombre="whatsapp" tamano={28} grosor={2} />
+</a>

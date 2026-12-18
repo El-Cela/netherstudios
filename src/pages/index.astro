@@ -1,9 +1,13 @@
 ---
-import BaseLayout from "../layouts/BaseLayout.astro";
+import SitioLayout from "../layouts/SitioLayout.astro";
+import Icono from "../components/Icono.astro";
+import { enlaceWhatsApp } from "../config/sitio";
 ---
 
-<BaseLayout title="NetherStudios · De lo profundo nace lo perfecto">
-  <main class="flex min-h-screen flex-col items-center justify-center gap-6 px-margen text-center">
+<SitioLayout title="NetherStudios · De lo profundo nace lo perfecto">
+  <section
+    class="flex min-h-[calc(100dvh-4rem)] flex-col items-center justify-center gap-7 px-margen py-16 text-center lg:min-h-[calc(100dvh-6rem)]"
+  >
     <img
       src="/brand/netherstudios-isotipo-lila.svg"
       alt=""
@@ -12,6 +16,18 @@ import BaseLayout from "../layouts/BaseLayout.astro";
       class="drop-shadow-medusa"
     />
     <h1 class="text-portada">De lo profundo nace lo perfecto</h1>
-    <p class="text-destacado text-tenue">Sitio en construcción.</p>
-  </main>
-</BaseLayout>
+    <p class="text-destacado text-tenue">Sitios web y software a la medida para tu negocio.</p>
+    <div class="flex flex-col items-center gap-2">
+      <a
+        href={enlaceWhatsApp()}
+        class="inline-flex min-h-14 items-center gap-2.5 rounded-boton bg-lila px-8 font-bold text-fondo no-underline transition-colors hover:bg-lila-claro active:bg-lila-oscuro"
+      >
+        <Icono nombre="whatsapp" tamano={24} grosor={2} />
+        WhatsApp
+      </a>
+      <a href="/contacto#agenda" class="inline-flex min-h-11 items-center font-semibold text-lila hover:text-lila-claro">
+        o agenda una llamada
+      </a>
+    </div>
+  </section>
+</SitioLayout>
