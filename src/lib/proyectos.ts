@@ -1,0 +1,20 @@
+// Funciones para leer los proyectos de la colección.
+import { getCollection, type CollectionEntry } from "astro:content";
+
+export type Proyecto = CollectionEntry<"proyectos">;
+
+/** Todos los proyectos ordenados. Los borradores solo aparecen en desarrollo (npm run dev). */
+export async function obtenerProyectos(): Promise<Proyecto[]> {
+  const todos = await getCollection("proyectos", ({ data }) => import.meta.env.DEV || !data.borrador);
+  return todos.sort((a, b) => a.data.orden - b.data.orden);
+}
+
+/** Los destacados de Inicio, en orden 1, 2, 3. */
+export async function obtenerDestacados(): Promise<Proyecto[]> {
+  const todos = await obtenerProyectos();
+  return todos
+    .filter((p) => p.data.destacado)
+    .sort((a, b) => (a.data.destacado ?? 9) - (b.data.destacado ?? 9));
+}
+
+export const enlaceProyecto = (p: Proyecto) => `/portafolio/${p.id}`;

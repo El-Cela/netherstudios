@@ -1,20 +1,66 @@
 ---
-// Página temporal de cada proyecto. El caso completo se construye en las historias de Portafolio.
+// Página de cada proyecto, creada a partir de su archivo .md (NS-24).
+// El diseño completo del caso llega en NS-26; por ahora muestra el texto con estilos básicos.
 import SitioLayout from "../../layouts/SitioLayout.astro";
-import Proximamente from "../../components/Proximamente.astro";
-import { proyectos } from "../../data/proyectos";
+import CabeceraPagina from "../../components/CabeceraPagina.astro";
+import Etiqueta from "../../components/Etiqueta.astro";
+import PanelCierre from "../../components/PanelCierre.astro";
+import { render } from "astro:content";
+import { obtenerProyectos, type Proyecto } from "../../lib/proyectos";
 
-export function getStaticPaths() {
-  return proyectos.map((p) => ({ params: { slug: p.slug }, props: { proyecto: p } }));
+export async function getStaticPaths() {
+  const proyectos = await obtenerProyectos();
+  return proyectos.map((p) => ({ params: { slug: p.id }, props: { proyecto: p } }));
 }
 
-const { proyecto } = Astro.props;
+const { proyecto } = Astro.props as { proyecto: Proyecto };
+const { data } = proyecto;
+const { Content } = await render(proyecto);
+const mensaje = `Hola, vi el proyecto ${data.titulo} y quiero algo parecido para mi negocio.`;
 ---
 
-<SitioLayout
-  title={`${proyecto.titulo} · NetherStudios`}
-  description={proyecto.resumen}
-  mensajeWhatsApp={`Hola, vi el proyecto ${proyecto.titulo} y quiero algo parecido para mi negocio.`}
->
-  <Proximamente etiqueta="PROYECTO" titulo={proyecto.titulo} />
+<SitioLayout title={`${data.titulo} · NetherStudios`} description={data.resumen} mensajeWhatsApp={mensaje}>
+  <CabeceraPagina etiqueta="Proyecto" titulo={data.titulo} subtitulo={data.resumen}>
+    <ul class="mt-2 flex flex-wrap gap-2" aria-label="Tecnologías">
+      {data.tecnologias.map((t) => <li><Etiqueta>{t}</Etiqueta></li>)}
+    </ul>
+  </CabeceraPagina>
+
+  <article class="px-7 py-14 lg:grid lg:grid-cols-12 lg:gap-x-6 lg:px-margen lg:py-24">
+    <dl class="mb-12 flex flex-col gap-5 text-pequeno lg:col-span-3 lg:mb-0">
+      {data.cliente && (<div><dt class="text-etiqueta font-semibold uppercase text-tenue">Cliente</dt><dd>{data.cliente}</dd></div>)}
+      <div><dt class="text-etiqueta font-semibold uppercase text-tenue">Mi parte</dt><dd>{data.rol}</dd></div>
+      {data.equipo && (<div><dt class="text-etiqueta font-semibold uppercase text-tenue">Equipo</dt><dd>Proyecto hecho en equipo</dd></div>)}
+      {data.enlace && (<div><dt class="text-etiqueta font-semibold uppercase text-tenue">En línea</dt><dd><a href={data.enlace} target="_blank" rel="noopener">{data.enlace.replace(/^https?:\/\//, "")}</a></dd></div>)}
+    </dl>
+    <div class="caso flex flex-col gap-5 lg:col-span-7 lg:col-start-5">
+      <Content />
+    </div>
+  </article>
+
+  <PanelCierre titulo="¿Quieres algo así?" mensajeWhatsApp={mensaje} />
 </SitioLayout>
+
+<style>
+  .caso :global(h2) {
+    margin-top: 1.5rem;
+    font-size: var(--text-titulo-3);
+  }
+  .caso :global(h2:first-child) {
+    margin-top: 0;
+  }
+  .caso :global(p),
+  .caso :global(li) {
+    color: var(--color-tenue);
+  }
+  .caso :global(ul) {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding-left: 1.25rem;
+    list-style: disc;
+  }
+  .caso :global(li::marker) {
+    color: var(--color-lila);
+  }
+</style>

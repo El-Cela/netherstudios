@@ -2,10 +2,9 @@
 // NS-21 · "Trabajo que ya brilla": 3 proyectos destacados, cada uno enlazado a su caso.
 import TarjetaProyecto from "../TarjetaProyecto.astro";
 import Boton from "../Boton.astro";
-import { destacados } from "../../data/proyectos";
+import { obtenerDestacados, enlaceProyecto } from "../../lib/proyectos";
 
-const [principal, ...chicos] = destacados;
-const enlace = (slug: string) => `/portafolio/${slug}`;
+const [principal, ...chicos] = await obtenerDestacados();
 ---
 
 <section
@@ -22,11 +21,11 @@ const enlace = (slug: string) => `/portafolio/${slug}`;
       <TarjetaProyecto
         estilo="simple"
         proporcion="4/5"
-        titulo={principal.titulo}
-        tipo={principal.resumen}
-        href={enlace(principal.slug)}
-        imagen={principal.imagen}
-        alt={principal.alt}
+        titulo={principal.data.titulo}
+        tipo={principal.data.resumen}
+        href={enlaceProyecto(principal)}
+        imagen={principal.data.portada}
+        alt={principal.data.portadaAlt}
         class="lg:col-span-7"
       />
     )
@@ -38,11 +37,11 @@ const enlace = (slug: string) => `/portafolio/${slug}`;
         <TarjetaProyecto
           estilo="simple"
           proporcion="1/1"
-          titulo={p.titulo}
-          tipo={p.resumen}
-          href={enlace(p.slug)}
-          imagen={p.imagen}
-          alt={p.alt}
+          titulo={p.data.titulo}
+          tipo={p.data.resumen}
+          href={enlaceProyecto(p)}
+          imagen={p.data.portada}
+          alt={p.data.portadaAlt}
         />
       ))
     }
