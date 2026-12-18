@@ -1,0 +1,49 @@
+---
+// NS-23 · Ficha de un servicio: problema que resuelve, qué incluye y botón Cotizar.
+import Boton from "../Boton.astro";
+import type { Servicio } from "../../data/servicios";
+
+interface Props {
+  servicio: Servicio;
+}
+
+const { servicio: s } = Astro.props;
+---
+
+<section
+  id={s.id}
+  aria-labelledby={`titulo-${s.id}`}
+  class="scroll-mt-20 border-t border-superficie px-7 py-14 lg:grid lg:scroll-mt-28 lg:grid-cols-12 lg:gap-x-6 lg:gap-y-5 lg:px-margen lg:py-24"
+>
+  <p aria-hidden="true" class="numero hidden font-titulo text-[4.5rem] leading-none text-lila lg:col-span-2 lg:block">
+    {s.numero}
+  </p>
+
+  <div class="flex flex-col gap-3.5 lg:col-span-6 lg:col-start-4 lg:gap-4.5">
+    <p class="text-etiqueta font-semibold uppercase text-lila">
+      <span class="lg:hidden">{s.numero} · </span>{s.nombre}
+    </p>
+    <h2 id={`titulo-${s.id}`} class="text-titulo-2 lg:text-[3rem]">{s.problema}</h2>
+    <p class="text-cuerpo text-tenue">{s.descripcion}</p>
+    <ul class="mt-1 flex flex-wrap text-pequeno text-tenue" aria-label="Incluye">
+      {
+        s.incluye.map((item, i) => (
+          <li>
+            {i > 0 && <span aria-hidden="true" class="px-2">·</span>}
+            {item}
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+
+  <div class="mt-2 lg:col-span-3 lg:col-start-10 lg:mt-0 lg:self-end lg:justify-self-end">
+    <Boton href={`/contacto?servicio=${s.id}#formulario`} variante="texto" flecha>{s.cotizar}</Boton>
+  </div>
+</section>
+
+<style>
+  .numero {
+    text-shadow: 0 0 24px rgb(180 140 255 / 0.55);
+  }
+</style>

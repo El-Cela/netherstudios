@@ -1,0 +1,36 @@
+---
+// Preguntas frecuentes con <details>: se abren y cierran sin JavaScript y funcionan con teclado.
+import Icono from "./Icono.astro";
+
+interface Props {
+  preguntas: { pregunta: string; respuesta: string }[];
+  titulo?: string;
+}
+
+const { preguntas, titulo = "Preguntas frecuentes" } = Astro.props;
+---
+
+<section
+  aria-labelledby="titulo-preguntas"
+  class="border-t border-superficie px-7 pb-18 pt-14 lg:grid lg:grid-cols-12 lg:gap-x-6 lg:border-t-0 lg:px-margen lg:py-10"
+>
+  <h2 id="titulo-preguntas" class="mb-2 text-titulo-2 lg:col-span-3 lg:mb-0 lg:text-[2.25rem]">{titulo}</h2>
+  <div class="lg:col-span-7 lg:col-start-5">
+    {
+      preguntas.map((p) => (
+        <details class="group border-b border-linea">
+          <summary class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 py-4.5 text-destacado font-semibold lg:py-6 [&::-webkit-details-marker]:hidden">
+            {p.pregunta}
+            <Icono
+              nombre="mas"
+              tamano={24}
+              grosor={2}
+              class="flex-none text-lila transition-transform duration-200 group-open:rotate-45"
+            />
+          </summary>
+          <p class="-mt-1 pb-5 text-tenue lg:-mt-2 lg:pb-7">{p.respuesta}</p>
+        </details>
+      ))
+    }
+  </div>
+</section>

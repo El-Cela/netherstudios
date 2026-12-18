@@ -1,0 +1,26 @@
+---
+// NS-23 · "Cómo trabajamos": los 5 pasos.
+import { pasos } from "../../data/servicios";
+---
+
+<section
+  aria-labelledby="titulo-proceso"
+  class="flex flex-col gap-6 border-t border-superficie px-7 py-14 lg:gap-14 lg:px-margen lg:py-seccion"
+>
+  <h2 id="titulo-proceso" class="text-titulo-2">Cómo trabajamos</h2>
+  <ol class="flex flex-col gap-4 lg:grid lg:grid-cols-5 lg:gap-6">
+    {
+      pasos.map((paso, i) => (
+        <li class="flex items-center gap-4 text-destacado lg:flex-col lg:items-start lg:gap-3.5">
+          <span
+            aria-hidden="true"
+            class="flex size-9 flex-none items-center justify-center rounded-full border border-lila text-etiqueta font-bold text-lila lg:size-12 lg:text-pequeno"
+          >
+            {i + 1}
+          </span>
+          <span><span class="sr-only">Paso {i + 1}: </span>{paso}</span>
+        </li>
+      ))
+    }
+  </ol>
+</section>

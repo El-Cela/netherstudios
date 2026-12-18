@@ -1,0 +1,37 @@
+---
+// Cabecera de las páginas interiores: etiqueta, título y una línea. Mismo fondo de profundidad que Inicio.
+interface Props {
+  etiqueta: string;
+  titulo: string;
+  subtitulo?: string;
+}
+
+const { etiqueta, titulo, subtitulo } = Astro.props;
+---
+
+<section class="cabecera px-7 pb-12 pt-18 lg:grid lg:grid-cols-12 lg:gap-x-6 lg:px-margen lg:pb-24 lg:pt-35">
+  <div class="flex flex-col gap-4 lg:col-span-8 lg:gap-6">
+    <p class="text-etiqueta font-semibold uppercase text-tenue">{etiqueta}</p>
+    <h1 class="text-titulo-1 text-balance">{titulo}</h1>
+    {subtitulo && <p class="text-destacado text-tenue">{subtitulo}</p>}
+    <slot />
+  </div>
+</section>
+
+<style>
+  .cabecera {
+    background:
+      radial-gradient(ellipse 70% 45% at 50% 30%, rgb(180 140 255 / 0.2), transparent 70%),
+      radial-gradient(ellipse 60% 40% at 80% 85%, rgb(122 162 255 / 0.12), transparent 70%),
+      linear-gradient(180deg, #0b0a12 0%, #0f1226 60%, #0b0a12 100%);
+  }
+
+  @media (min-width: 1024px) {
+    .cabecera {
+      background:
+        radial-gradient(ellipse 35% 55% at 80% 45%, rgb(180 140 255 / 0.22), transparent 70%),
+        radial-gradient(ellipse 40% 40% at 15% 90%, rgb(122 162 255 / 0.1), transparent 70%),
+        linear-gradient(180deg, #0b0a12 0%, #0f1226 65%, #0b0a12 100%);
+    }
+  }
+</style>

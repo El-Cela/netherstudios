@@ -1,11 +1,23 @@
 ---
 import SitioLayout from "../layouts/SitioLayout.astro";
-import Proximamente from "../components/Proximamente.astro";
+import CabeceraPagina from "../components/CabeceraPagina.astro";
+import FichaServicio from "../components/servicios/FichaServicio.astro";
+import ProcesoServicios from "../components/servicios/ProcesoServicios.astro";
+import PreguntasFrecuentes from "../components/PreguntasFrecuentes.astro";
+import PanelCierre from "../components/PanelCierre.astro";
+import { servicios, preguntas } from "../data/servicios";
+
+const mensaje = "Hola, me interesa cotizar un proyecto para mi negocio.";
 ---
 
 <SitioLayout
-  title="Lo que hacemos · NetherStudios"
-  mensajeWhatsApp="Hola, me interesa cotizar un proyecto para mi negocio."
+  title="Servicios · NetherStudios"
+  description="Sitios web, software a la medida y automatización para negocios. Cada proyecto se cotiza a tu medida."
+  mensajeWhatsApp={mensaje}
 >
-  <Proximamente etiqueta="SERVICIOS" titulo="Lo que hacemos" />
+  <CabeceraPagina etiqueta="Servicios" titulo="Lo que hacemos" subtitulo="Cada proyecto se cotiza a tu medida." />
+  {servicios.map((s) => <FichaServicio servicio={s} />)}
+  <ProcesoServicios />
+  <PreguntasFrecuentes preguntas={preguntas} />
+  <PanelCierre mensajeWhatsApp={mensaje} />
 </SitioLayout>
