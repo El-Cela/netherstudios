@@ -1,0 +1,101 @@
+---
+// NS-20 · Sección principal de Inicio (diseños F-Inicio y F-Inicio-movil).
+import Boton from "../Boton.astro";
+import { enlaceWhatsApp } from "../../config/sitio";
+
+interface Props {
+  mensajeWhatsApp?: string;
+}
+
+const { mensajeWhatsApp } = Astro.props;
+
+// Puntos de luz: posición, tamaño, color y opacidad. En NS-37 empezarán a flotar.
+const puntos = [
+  { x: "6%", y: "20%", t: 3, c: "#B48CFF", o: 0.6 },
+  { x: "46%", y: "12%", t: 2, c: "#7AA2FF", o: 0.6 },
+  { x: "62%", y: "70%", t: 3, c: "#B48CFF", o: 0.5 },
+  { x: "92%", y: "22%", t: 4, c: "#B48CFF", o: 0.45 },
+  { x: "88%", y: "78%", t: 2, c: "#7AA2FF", o: 0.6 },
+  { x: "30%", y: "88%", t: 3, c: "#7AA2FF", o: 0.4 },
+  { x: "70%", y: "30%", t: 2, c: "#FFFFFF", o: 0.35 },
+  { x: "55%", y: "52%", t: 2, c: "#B48CFF", o: 0.5 },
+];
+---
+
+<section
+  class="portada relative isolate flex min-h-[calc(100svh-4rem)] items-center overflow-hidden px-7 py-16 lg:min-h-[calc(100svh-6rem)] lg:px-margen lg:pb-20 lg:pt-10"
+  aria-labelledby="titulo-portada"
+>
+  <!-- Puntos de luz decorativos -->
+  <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10">
+    {
+      puntos.map((p) => (
+        <span
+          class="punto absolute rounded-full"
+          style={`left:${p.x};top:${p.y};width:${p.t}px;height:${p.t}px;background:${p.c};opacity:${p.o};box-shadow:0 0 ${p.t * 4}px ${p.c}`}
+        />
+      ))
+    }
+  </div>
+
+  <div
+    class="mx-auto flex w-full flex-col items-center gap-7 text-center lg:grid lg:grid-cols-12 lg:items-center lg:gap-x-6 lg:text-left"
+  >
+    <!-- Medusa: arriba en celular, a la derecha en escritorio -->
+    <div class="flex justify-center lg:order-2 lg:col-span-3 lg:col-start-10">
+      <img
+        src="/brand/netherstudios-isotipo-lila.svg"
+        alt=""
+        width="220"
+        height="322"
+        fetchpriority="high"
+        class="medusa h-[105px] w-[72px] lg:h-[322px] lg:w-[220px]"
+      />
+    </div>
+
+    <div class="flex flex-col items-center gap-7 lg:order-1 lg:col-span-8 lg:items-start lg:gap-8">
+      <p class="hidden text-etiqueta font-semibold uppercase text-tenue lg:block">
+        Las Choapas, Veracruz · Desarrollo web y software
+      </p>
+      <h1 id="titulo-portada" class="text-portada text-balance">De lo profundo nace lo perfecto</h1>
+
+      <div class="flex w-full max-w-[520px] flex-col items-center gap-7 lg:items-start">
+        <p class="text-destacado text-tenue">Sitios web y software a la medida para tu negocio.</p>
+        <div class="mt-4 flex w-full flex-col items-center gap-2 lg:mt-0 lg:w-auto lg:flex-row lg:gap-7">
+          <Boton href={enlaceWhatsApp(mensajeWhatsApp)} icono="whatsapp" class="w-full lg:w-auto">WhatsApp</Boton>
+          <Boton href="/contacto#agenda" variante="texto">o agenda una llamada</Boton>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Fondo de profundidad: brillo lila arriba y azul abajo en celular */
+  .portada {
+    background:
+      radial-gradient(ellipse 70% 45% at 50% 30%, rgb(180 140 255 / 0.2), transparent 70%),
+      radial-gradient(ellipse 60% 40% at 80% 85%, rgb(122 162 255 / 0.12), transparent 70%),
+      linear-gradient(180deg, #0b0a12 0%, #0f1226 60%, #0b0a12 100%);
+  }
+
+  /* En escritorio el brillo lila se mueve detrás de la medusa */
+  @media (min-width: 1024px) {
+    .portada {
+      background:
+        radial-gradient(ellipse 35% 55% at 80% 45%, rgb(180 140 255 / 0.22), transparent 70%),
+        radial-gradient(ellipse 40% 40% at 15% 90%, rgb(122 162 255 / 0.1), transparent 70%),
+        linear-gradient(180deg, #0b0a12 0%, #0f1226 65%, #0b0a12 100%);
+    }
+  }
+
+  .medusa {
+    filter: drop-shadow(0 0 18px rgb(180 140 255 / 0.55)) drop-shadow(0 0 48px rgb(122 162 255 / 0.25));
+  }
+
+  @media (min-width: 1024px) {
+    .medusa {
+      filter: drop-shadow(0 0 28px rgb(180 140 255 / 0.55)) drop-shadow(0 0 80px rgb(122 162 255 / 0.25));
+    }
+  }
+</style>

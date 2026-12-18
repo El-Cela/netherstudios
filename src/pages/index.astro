@@ -1,25 +1,12 @@
 ---
 import SitioLayout from "../layouts/SitioLayout.astro";
-import Boton from "../components/Boton.astro";
-import { enlaceWhatsApp } from "../config/sitio";
+import PortadaInicio from "../components/inicio/PortadaInicio.astro";
 ---
 
-<SitioLayout title="NetherStudios · De lo profundo nace lo perfecto">
-  <section
-    class="flex min-h-[calc(100dvh-4rem)] flex-col items-center justify-center gap-7 px-margen py-16 text-center lg:min-h-[calc(100dvh-6rem)]"
-  >
-    <img
-      src="/brand/netherstudios-isotipo-lila.svg"
-      alt=""
-      width="72"
-      height="105"
-      class="drop-shadow-medusa"
-    />
-    <h1 class="text-portada">De lo profundo nace lo perfecto</h1>
-    <p class="text-destacado text-tenue">Sitios web y software a la medida para tu negocio.</p>
-    <div class="flex flex-col items-center gap-2">
-      <Boton href={enlaceWhatsApp()} icono="whatsapp">WhatsApp</Boton>
-      <Boton href="/contacto#agenda" variante="texto">o agenda una llamada</Boton>
-    </div>
-  </section>
+<SitioLayout
+  title="NetherStudios · Sitios web y software a la medida"
+  description="Sitios web y software a la medida para pequeñas y medianas empresas, desde Las Choapas, Veracruz."
+>
+  <PortadaInicio />
+  <!-- NS-21: servicios, proyectos destacados y panel de cierre -->
 </SitioLayout>
