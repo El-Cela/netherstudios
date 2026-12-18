@@ -1,0 +1,20 @@
+---
+// NS-21 · "Lo que hacemos": los 3 servicios, enlazados a Servicios.
+import FilaServicio from "../FilaServicio.astro";
+
+const servicios = [
+  { numero: "01", titulo: "Sitios web", descripcion: "Que te encuentren.", href: "/servicios#sitios-web" },
+  { numero: "02", titulo: "Software a la medida", descripcion: "Adiós a las libretas y al Excel.", href: "/servicios#software" },
+  { numero: "03", titulo: "Automatización", descripcion: "Tareas que se hacen solas.", href: "/servicios#automatizacion" },
+];
+---
+
+<section
+  aria-labelledby="titulo-servicios"
+  class="px-7 py-18 lg:grid lg:grid-cols-12 lg:gap-x-6 lg:border-t lg:border-superficie lg:px-margen lg:py-seccion"
+>
+  <h2 id="titulo-servicios" class="mb-6 text-titulo-2 lg:col-span-4 lg:mb-0">Lo que hacemos</h2>
+  <div class="border-b border-linea lg:col-span-7 lg:col-start-6">
+    {servicios.map((s) => <FilaServicio estilo="compacta" {...s} />)}
+  </div>
+</section>

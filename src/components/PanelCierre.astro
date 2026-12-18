@@ -7,32 +7,39 @@ interface Props {
   titulo?: string;
   texto?: string;
   mensajeWhatsApp?: string;
+  /** Muestra también "Agenda una llamada". En Inicio va solo WhatsApp. */
+  conAgenda?: boolean;
 }
 
 const {
   titulo = "¿Platicamos?",
-  texto = "Cuéntanos tu idea. Te respondemos en menos de 24 horas.",
+  texto = "Te respondemos en menos de 24 horas.",
   mensajeWhatsApp,
+  conAgenda = false,
 } = Astro.props;
 ---
 
-<section class="px-5 py-seccion lg:px-margen">
+<section class="px-5 pb-seccion pt-10 lg:px-margen lg:pt-seccion">
   <div
-    class="relative isolate flex flex-col items-center gap-6 overflow-hidden rounded-panel border border-linea bg-superficie px-6 py-16 text-center lg:px-16 lg:py-24"
+    class="relative isolate mx-auto flex max-w-[56rem] flex-col items-center gap-4 overflow-hidden rounded-panel bg-superficie px-6 py-10 text-center lg:gap-5 lg:px-12 lg:py-18"
   >
     <!-- Resplandor de fondo -->
     <div
       aria-hidden="true"
-      class="absolute -top-32 left-1/2 -z-10 size-[32rem] -translate-x-1/2 rounded-full bg-lila/15 blur-3xl"
+      class="absolute -top-40 left-1/2 -z-10 size-[28rem] -translate-x-1/2 rounded-full bg-lila/12 blur-3xl"
     >
     </div>
-    <h2 class="text-titulo-1">{titulo}</h2>
-    <p class="max-w-xl text-destacado text-tenue">{texto}</p>
-    <div class="mt-2 flex w-full flex-col items-center gap-3 sm:w-auto sm:flex-row sm:gap-4">
+    <h2 class="text-titulo-2">{titulo}</h2>
+    <p class="max-w-xl text-cuerpo text-tenue">{texto}</p>
+    <div class="mt-2 flex w-full flex-col items-center gap-3 sm:w-auto sm:flex-row sm:gap-4 lg:mt-3">
       <Boton href={enlaceWhatsApp(mensajeWhatsApp)} icono="whatsapp" class="w-full sm:w-auto">WhatsApp</Boton>
-      <Boton href="/contacto#agenda" variante="borde" icono="calendario" class="w-full sm:w-auto">
-        Agenda una llamada
-      </Boton>
+      {
+        conAgenda && (
+          <Boton href="/contacto#agenda" variante="borde" icono="calendario" class="w-full sm:w-auto">
+            Agenda una llamada
+          </Boton>
+        )
+      }
     </div>
   </div>
 </section>

@@ -1,26 +1,44 @@
 ---
 // Tarjeta de proyecto para el portafolio y la portada.
+// El enlace del título cubre toda la tarjeta, pero el lector de pantalla solo lee el título.
 import Etiqueta from "./Etiqueta.astro";
 import Icono from "./Icono.astro";
 
 interface Props {
   titulo: string;
-  /** Qué es, en pocas palabras: "Sitio web para agencia", "App de realidad virtual". */
+  /** "completa": tipo arriba, etiquetas y "Ver caso" (Portafolio). "simple": título y frase debajo (Inicio). */
+  estilo?: "completa" | "simple";
+  /** En "completa" va arriba del título; en "simple", debajo. */
   tipo: string;
   href: string;
   /** Ruta de la imagen en /public, por ejemplo "/proyectos/klickk.webp". Sin imagen se muestra un fondo de marca. */
   imagen?: string;
   alt?: string;
   etiquetas?: string[];
+  proporcion?: "4/3" | "4/5" | "1/1";
   /** Carga inmediata para la primera tarjeta visible; las demás cargan al bajar. */
   prioridad?: boolean;
+  class?: string;
 }
 
-const { titulo, tipo, href, imagen, alt = "", etiquetas = [], prioridad = false } = Astro.props;
+const {
+  titulo,
+  estilo = "completa",
+  tipo,
+  href,
+  imagen,
+  alt = "",
+  etiquetas = [],
+  proporcion = "4/3",
+  prioridad = false,
+  class: clase,
+} = Astro.props;
+
+const aspecto = { "4/3": "aspect-[4/3]", "4/5": "aspect-[4/5]", "1/1": "aspect-square" }[proporcion];
 ---
 
-<article class="group relative flex flex-col gap-5">
-  <div class="relative aspect-[4/3] overflow-hidden rounded-tarjeta border border-linea bg-superficie">
+<article class:list={["group relative flex flex-col", estilo === "simple" ? "gap-3 lg:gap-4" : "gap-5", clase]}>
+  <div class:list={["relative overflow-hidden rounded-tarjeta border border-linea bg-superficie", aspecto]}>
     {
       imagen ? (
         <img
@@ -33,35 +51,45 @@ const { titulo, tipo, href, imagen, alt = "", etiquetas = [], prioridad = false 
           class="size-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
         />
       ) : (
-        <div class="flex size-full items-center justify-center bg-[radial-gradient(circle_at_50%_60%,rgb(180_140_255/0.18),transparent_60%)]">
+        <div class="flex size-full items-center justify-center bg-[radial-gradient(circle_at_50%_60%,rgb(180_140_255/0.18),transparent_60%)] transition-transform duration-500 group-hover:scale-[1.03]">
           <img src="/brand/netherstudios-isotipo-lila.svg" alt="" width="48" height="70" class="opacity-60" />
         </div>
       )
     }
   </div>
 
-  <div class="flex flex-col gap-2">
-    <p class="text-etiqueta font-semibold uppercase text-tenue">{tipo}</p>
-    <h3 class="text-titulo-3">
-      <!-- El enlace cubre toda la tarjeta, pero el lector de pantalla solo lee el título -->
-      <a href={href} class="text-texto no-underline after:absolute after:inset-0 after:rounded-tarjeta">
-        {titulo}
-      </a>
-    </h3>
-    {
-      etiquetas.length > 0 && (
-        <ul class="mt-2 flex flex-wrap gap-2" aria-label="Tecnologías">
-          {etiquetas.map((e) => (
-            <li>
-              <Etiqueta>{e}</Etiqueta>
-            </li>
-          ))}
-        </ul>
-      )
-    }
-    <span class="mt-2 inline-flex items-center gap-2 font-semibold text-lila" aria-hidden="true">
-      Ver caso
-      <Icono nombre="flecha" tamano={20} grosor={2} class="transition-transform group-hover:translate-x-1" />
-    </span>
-  </div>
+  {
+    estilo === "simple" ? (
+      <div class="flex flex-col gap-1">
+        <h3 class="text-titulo-3">
+          <a href={href} class="text-texto no-underline after:absolute after:inset-0 after:rounded-tarjeta">
+            {titulo}
+          </a>
+        </h3>
+        <p class="text-tenue">{tipo}</p>
+      </div>
+    ) : (
+      <div class="flex flex-col gap-2">
+        <p class="text-etiqueta font-semibold uppercase text-tenue">{tipo}</p>
+        <h3 class="text-titulo-3">
+          <a href={href} class="text-texto no-underline after:absolute after:inset-0 after:rounded-tarjeta">
+            {titulo}
+          </a>
+        </h3>
+        {etiquetas.length > 0 && (
+          <ul class="mt-2 flex flex-wrap gap-2" aria-label="Tecnologías">
+            {etiquetas.map((e) => (
+              <li>
+                <Etiqueta>{e}</Etiqueta>
+              </li>
+            ))}
+          </ul>
+        )}
+        <span class="mt-2 inline-flex items-center gap-2 font-semibold text-lila" aria-hidden="true">
+          Ver caso
+          <Icono nombre="flecha" tamano={20} grosor={2} class="transition-transform group-hover:translate-x-1" />
+        </span>
+      </div>
+    )
+  }
 </article>

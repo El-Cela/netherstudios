@@ -1,5 +1,7 @@
 ---
-// Fila de la lista de servicios: número, nombre y una frase. Toda la fila es clicable si lleva href.
+// Fila de la lista de servicios. Toda la fila es clicable si lleva href.
+// "amplia" (Servicios): número, nombre y frase en columnas.
+// "compacta" (Inicio): nombre con la frase debajo y flecha a la derecha.
 import Icono from "./Icono.astro";
 
 interface Props {
@@ -7,34 +9,56 @@ interface Props {
   titulo: string;
   descripcion: string;
   href?: string;
+  estilo?: "amplia" | "compacta";
 }
 
-const { numero, titulo, descripcion, href } = Astro.props;
+const { numero, titulo, descripcion, href, estilo = "amplia" } = Astro.props;
 ---
 
-<article
-  class="group relative grid grid-cols-[auto_1fr] gap-x-5 gap-y-2 border-t border-linea py-8 lg:grid-cols-[6rem_1fr_1fr_auto] lg:items-baseline lg:gap-x-8 lg:py-10"
->
-  <span class="font-titulo text-destacado text-lila">{numero}</span>
-  <h3 class="text-titulo-3">
-    {
-      href ? (
-        <a href={href} class="text-texto no-underline after:absolute after:inset-0">
-          {titulo}
-        </a>
-      ) : (
-        titulo
-      )
-    }
-  </h3>
-  <p class="col-start-2 text-cuerpo text-tenue lg:col-start-3">{descripcion}</p>
-  {
-    href && (
-      <Icono
-        nombre="flecha"
-        tamano={28}
-        class="hidden text-tenue transition-all group-hover:translate-x-1 group-hover:text-lila lg:block"
-      />
-    )
-  }
-</article>
+{
+  estilo === "compacta" ? (
+    <article class="group relative grid grid-cols-[1fr_auto] items-center gap-x-6 border-t border-linea py-5 lg:grid-cols-[4rem_1fr_auto] lg:py-8">
+      <span class="hidden font-semibold text-lila lg:block">{numero}</span>
+      <div class="flex flex-col gap-0.5 lg:gap-1">
+        <h3 class="font-texto text-destacado font-bold lg:font-titulo lg:text-titulo-3 lg:font-normal">
+          {href ? (
+            <a href={href} class="text-texto no-underline after:absolute after:inset-0">
+              {titulo}
+            </a>
+          ) : (
+            titulo
+          )}
+        </h3>
+        <p class="text-tenue">{descripcion}</p>
+      </div>
+      {href && (
+        <Icono
+          nombre="flecha"
+          tamano={28}
+          class="text-lila transition-transform group-hover:translate-x-1"
+        />
+      )}
+    </article>
+  ) : (
+    <article class="group relative grid grid-cols-[auto_1fr] gap-x-5 gap-y-2 border-t border-linea py-8 lg:grid-cols-[6rem_1fr_1fr_auto] lg:items-baseline lg:gap-x-8 lg:py-10">
+      <span class="font-titulo text-destacado text-lila">{numero}</span>
+      <h3 class="text-titulo-3">
+        {href ? (
+          <a href={href} class="text-texto no-underline after:absolute after:inset-0">
+            {titulo}
+          </a>
+        ) : (
+          titulo
+        )}
+      </h3>
+      <p class="col-start-2 text-cuerpo text-tenue lg:col-start-3">{descripcion}</p>
+      {href && (
+        <Icono
+          nombre="flecha"
+          tamano={28}
+          class="hidden text-tenue transition-all group-hover:translate-x-1 group-hover:text-lila lg:block"
+        />
+      )}
+    </article>
+  )
+}

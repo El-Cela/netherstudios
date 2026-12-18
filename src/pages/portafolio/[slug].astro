@@ -1,0 +1,20 @@
+---
+// Página temporal de cada proyecto. El caso completo se construye en las historias de Portafolio.
+import SitioLayout from "../../layouts/SitioLayout.astro";
+import Proximamente from "../../components/Proximamente.astro";
+import { proyectos } from "../../data/proyectos";
+
+export function getStaticPaths() {
+  return proyectos.map((p) => ({ params: { slug: p.slug }, props: { proyecto: p } }));
+}
+
+const { proyecto } = Astro.props;
+---
+
+<SitioLayout
+  title={`${proyecto.titulo} · NetherStudios`}
+  description={proyecto.resumen}
+  mensajeWhatsApp={`Hola, vi el proyecto ${proyecto.titulo} y quiero algo parecido para mi negocio.`}
+>
+  <Proximamente etiqueta="PROYECTO" titulo={proyecto.titulo} />
+</SitioLayout>
