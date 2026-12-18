@@ -1,0 +1,38 @@
+---
+// Panel de cierre que va al final de cada página: invita a escribir o agendar.
+import Boton from "./Boton.astro";
+import { enlaceWhatsApp } from "../config/sitio";
+
+interface Props {
+  titulo?: string;
+  texto?: string;
+  mensajeWhatsApp?: string;
+}
+
+const {
+  titulo = "¿Platicamos?",
+  texto = "Cuéntanos tu idea. Te respondemos en menos de 24 horas.",
+  mensajeWhatsApp,
+} = Astro.props;
+---
+
+<section class="px-5 py-seccion lg:px-margen">
+  <div
+    class="relative isolate flex flex-col items-center gap-6 overflow-hidden rounded-panel border border-linea bg-superficie px-6 py-16 text-center lg:px-16 lg:py-24"
+  >
+    <!-- Resplandor de fondo -->
+    <div
+      aria-hidden="true"
+      class="absolute -top-32 left-1/2 -z-10 size-[32rem] -translate-x-1/2 rounded-full bg-lila/15 blur-3xl"
+    >
+    </div>
+    <h2 class="text-titulo-1">{titulo}</h2>
+    <p class="max-w-xl text-destacado text-tenue">{texto}</p>
+    <div class="mt-2 flex w-full flex-col items-center gap-3 sm:w-auto sm:flex-row sm:gap-4">
+      <Boton href={enlaceWhatsApp(mensajeWhatsApp)} icono="whatsapp" class="w-full sm:w-auto">WhatsApp</Boton>
+      <Boton href="/contacto#agenda" variante="borde" icono="calendario" class="w-full sm:w-auto">
+        Agenda una llamada
+      </Boton>
+    </div>
+  </div>
+</section>

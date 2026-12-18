@@ -1,0 +1,56 @@
+---
+// Botón del sistema de diseño. Con href es un enlace; sin href es un <button>.
+import Icono, { type NombreIcono } from "./Icono.astro";
+
+interface Props {
+  variante?: "primario" | "borde" | "texto";
+  href?: string;
+  icono?: NombreIcono;
+  /** Flecha al final, útil en enlaces de texto como "Ver portafolio". */
+  flecha?: boolean;
+  /** Ocupa todo el ancho (útil en celular). */
+  ancho?: boolean;
+  type?: "button" | "submit";
+  class?: string;
+  [atributo: string]: unknown;
+}
+
+const {
+  variante = "primario",
+  href,
+  icono,
+  flecha = false,
+  ancho = false,
+  type = "button",
+  class: clase,
+  ...resto
+} = Astro.props;
+
+const estilos = {
+  primario:
+    "min-h-14 gap-2.5 rounded-boton bg-lila px-8 font-bold text-fondo hover:bg-lila-claro active:bg-lila-oscuro",
+  borde:
+    "min-h-14 gap-2.5 rounded-boton border border-tenue px-7 font-semibold text-texto hover:border-texto hover:bg-white/5",
+  texto:
+    "group min-h-11 gap-2 font-semibold text-lila hover:text-lila-claro hover:underline hover:underline-offset-6",
+};
+
+const clases = [
+  "inline-flex items-center justify-center no-underline transition-colors",
+  estilos[variante],
+  ancho && "w-full",
+  clase,
+];
+
+const Etiqueta = href ? "a" : "button";
+---
+
+<Etiqueta href={href} type={href ? undefined : type} class:list={clases} {...resto}>
+  {icono && <Icono nombre={icono} tamano={24} grosor={2} />}
+  <slot />
+  {
+    flecha && (
+      <Icono nombre="flecha" tamano={20} grosor={2} class="transition-transform group-hover:translate-x-1" />
+    )
+  }
+</Etiqueta>

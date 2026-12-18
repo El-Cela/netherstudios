@@ -1,0 +1,17 @@
+---
+// Etiqueta pequeña para tecnologías, tipo de proyecto o categoría del blog.
+interface Props {
+  tono?: "neutro" | "lila";
+}
+
+const { tono = "neutro" } = Astro.props;
+---
+
+<span
+  class:list={[
+    "inline-flex items-center rounded-full border px-3 py-1 text-etiqueta font-semibold uppercase",
+    tono === "lila" ? "border-lila/40 bg-lila/10 text-lila" : "border-linea text-tenue",
+  ]}
+>
+  <slot />
+</span>

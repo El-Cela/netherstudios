@@ -1,6 +1,6 @@
 ---
 import SitioLayout from "../layouts/SitioLayout.astro";
-import Icono from "../components/Icono.astro";
+import Boton from "../components/Boton.astro";
 import { enlaceWhatsApp } from "../config/sitio";
 ---
 
@@ -18,16 +18,8 @@ import { enlaceWhatsApp } from "../config/sitio";
     <h1 class="text-portada">De lo profundo nace lo perfecto</h1>
     <p class="text-destacado text-tenue">Sitios web y software a la medida para tu negocio.</p>
     <div class="flex flex-col items-center gap-2">
-      <a
-        href={enlaceWhatsApp()}
-        class="inline-flex min-h-14 items-center gap-2.5 rounded-boton bg-lila px-8 font-bold text-fondo no-underline transition-colors hover:bg-lila-claro active:bg-lila-oscuro"
-      >
-        <Icono nombre="whatsapp" tamano={24} grosor={2} />
-        WhatsApp
-      </a>
-      <a href="/contacto#agenda" class="inline-flex min-h-11 items-center font-semibold text-lila hover:text-lila-claro">
-        o agenda una llamada
-      </a>
+      <Boton href={enlaceWhatsApp()} icono="whatsapp">WhatsApp</Boton>
+      <Boton href="/contacto#agenda" variante="texto">o agenda una llamada</Boton>
     </div>
   </section>
 </SitioLayout>

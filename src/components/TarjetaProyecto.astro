@@ -1,0 +1,67 @@
+---
+// Tarjeta de proyecto para el portafolio y la portada.
+import Etiqueta from "./Etiqueta.astro";
+import Icono from "./Icono.astro";
+
+interface Props {
+  titulo: string;
+  /** Qué es, en pocas palabras: "Sitio web para agencia", "App de realidad virtual". */
+  tipo: string;
+  href: string;
+  /** Ruta de la imagen en /public, por ejemplo "/proyectos/klickk.webp". Sin imagen se muestra un fondo de marca. */
+  imagen?: string;
+  alt?: string;
+  etiquetas?: string[];
+  /** Carga inmediata para la primera tarjeta visible; las demás cargan al bajar. */
+  prioridad?: boolean;
+}
+
+const { titulo, tipo, href, imagen, alt = "", etiquetas = [], prioridad = false } = Astro.props;
+---
+
+<article class="group relative flex flex-col gap-5">
+  <div class="relative aspect-[4/3] overflow-hidden rounded-tarjeta border border-linea bg-superficie">
+    {
+      imagen ? (
+        <img
+          src={imagen}
+          alt={alt}
+          width="800"
+          height="600"
+          loading={prioridad ? "eager" : "lazy"}
+          decoding="async"
+          class="size-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+        />
+      ) : (
+        <div class="flex size-full items-center justify-center bg-[radial-gradient(circle_at_50%_60%,rgb(180_140_255/0.18),transparent_60%)]">
+          <img src="/brand/netherstudios-isotipo-lila.svg" alt="" width="48" height="70" class="opacity-60" />
+        </div>
+      )
+    }
+  </div>
+
+  <div class="flex flex-col gap-2">
+    <p class="text-etiqueta font-semibold uppercase text-tenue">{tipo}</p>
+    <h3 class="text-titulo-3">
+      <!-- El enlace cubre toda la tarjeta, pero el lector de pantalla solo lee el título -->
+      <a href={href} class="text-texto no-underline after:absolute after:inset-0 after:rounded-tarjeta">
+        {titulo}
+      </a>
+    </h3>
+    {
+      etiquetas.length > 0 && (
+        <ul class="mt-2 flex flex-wrap gap-2" aria-label="Tecnologías">
+          {etiquetas.map((e) => (
+            <li>
+              <Etiqueta>{e}</Etiqueta>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+    <span class="mt-2 inline-flex items-center gap-2 font-semibold text-lila" aria-hidden="true">
+      Ver caso
+      <Icono nombre="flecha" tamano={20} grosor={2} class="transition-transform group-hover:translate-x-1" />
+    </span>
+  </div>
+</article>

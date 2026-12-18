@@ -1,7 +1,12 @@
 ---
-// Página interna para revisar los tokens del sistema de diseño (NS-16).
+// Página interna para revisar tokens (NS-16) y componentes (NS-19).
 // No aparece en el menú ni en Google (noindex). Se puede borrar antes del lanzamiento.
 import BaseLayout from "../layouts/BaseLayout.astro";
+import Boton from "../components/Boton.astro";
+import Etiqueta from "../components/Etiqueta.astro";
+import TarjetaProyecto from "../components/TarjetaProyecto.astro";
+import FilaServicio from "../components/FilaServicio.astro";
+import PanelCierre from "../components/PanelCierre.astro";
 
 const colores = [
   { clase: "bg-fondo", nombre: "fondo", hex: "#0B0A12" },
@@ -66,29 +71,47 @@ const tipos = [
     <section class="flex flex-col gap-8">
       <h2 class="text-titulo-2">Botones</h2>
       <div class="flex flex-wrap items-center gap-6">
-        <a
-          href="#"
-          class="inline-flex min-h-14 items-center gap-2.5 rounded-boton bg-lila px-8 font-bold text-fondo transition-colors hover:bg-lila-claro active:bg-lila-oscuro"
-        >
-          <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"></path></svg>
-          WhatsApp
-        </a>
-        <a
-          href="#"
-          class="inline-flex min-h-14 items-center rounded-boton border border-tenue px-7 font-semibold text-texto transition-colors hover:border-texto hover:bg-white/5"
-        >
-          Agenda una llamada
-        </a>
-        <a href="#" class="inline-flex min-h-11 items-center font-semibold text-lila hover:text-lila-claro hover:underline hover:underline-offset-6">
-          Ver portafolio →
-        </a>
+        <Boton href="#" icono="whatsapp">WhatsApp</Boton>
+        <Boton href="#" variante="borde" icono="calendario">Agenda una llamada</Boton>
+        <Boton href="#" variante="texto" flecha>Ver portafolio</Boton>
       </div>
       <p class="text-pequeno text-tenue">Usa la tecla Tab para ver el foco azul del teclado.</p>
     </section>
 
-    <section class="flex flex-col items-center gap-4 rounded-panel bg-superficie px-10 py-14 text-center">
-      <h2 class="text-titulo-2">¿Platicamos?</h2>
-      <p class="text-cuerpo text-tenue">Panel de cierre con esquinas de 12 px.</p>
+    <section class="flex flex-col gap-8">
+      <h2 class="text-titulo-2">Etiquetas</h2>
+      <div class="flex flex-wrap gap-3">
+        <Etiqueta>Unity</Etiqueta>
+        <Etiqueta>PHP</Etiqueta>
+        <Etiqueta tono="lila">Nuevo</Etiqueta>
+      </div>
+    </section>
+
+    <section class="flex flex-col gap-8">
+      <h2 class="text-titulo-2">Tarjetas de proyecto</h2>
+      <div class="grid gap-10 md:grid-cols-2">
+        <TarjetaProyecto
+          titulo="KLICK'K"
+          tipo="Sitio web para agencia"
+          href="/portafolio"
+          etiquetas={["PHP", "JavaScript", "CSS"]}
+          prioridad
+        />
+        <TarjetaProyecto
+          titulo="Meta Explorer"
+          tipo="App de realidad aumentada"
+          href="/portafolio"
+          etiquetas={["Unity", "AR"]}
+        />
+      </div>
+    </section>
+
+    <section class="flex flex-col">
+      <h2 class="mb-8 text-titulo-2">Filas de servicio</h2>
+      <FilaServicio numero="01" titulo="Sitios web" descripcion="Tu negocio en internet, rápido y fácil de encontrar." href="/servicios" />
+      <FilaServicio numero="02" titulo="Software a la medida" descripcion="Sistemas que automatizan el trabajo repetitivo." href="/servicios" />
+      <FilaServicio numero="03" titulo="Experiencias inmersivas" descripcion="Realidad virtual y aumentada para mostrar y capacitar." />
     </section>
   </main>
+  <PanelCierre />
 </BaseLayout>
