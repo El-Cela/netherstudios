@@ -1,0 +1,11 @@
+@import "tailwindcss";
+
+/*
+  Los colores, fuentes y espaciados del sistema de diseño
+  se agregan aquí en NS-16 con la directiva @theme.
+*/
+
+html {
+  background-color: #0b0a12;
+  color: #ffffff;
+}
