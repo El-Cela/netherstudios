@@ -1,0 +1,94 @@
+---
+// Página interna para revisar los tokens del sistema de diseño (NS-16).
+// No aparece en el menú ni en Google (noindex). Se puede borrar antes del lanzamiento.
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const colores = [
+  { clase: "bg-fondo", nombre: "fondo", hex: "#0B0A12" },
+  { clase: "bg-superficie", nombre: "superficie", hex: "#16141F" },
+  { clase: "bg-linea", nombre: "linea", hex: "#2A2735" },
+  { clase: "bg-texto", nombre: "texto", hex: "#FFFFFF" },
+  { clase: "bg-tenue", nombre: "tenue", hex: "#A9A6B8" },
+  { clase: "bg-lila", nombre: "lila", hex: "#B48CFF" },
+  { clase: "bg-azul", nombre: "azul", hex: "#7AA2FF" },
+  { clase: "bg-aviso", nombre: "aviso", hex: "#FF8A8A" },
+];
+
+const tipos = [
+  { clase: "text-portada font-titulo", nombre: "portada", muestra: "De lo profundo" },
+  { clase: "text-titulo-1 font-titulo", nombre: "titulo-1", muestra: "Lo que hacemos" },
+  { clase: "text-titulo-2 font-titulo", nombre: "titulo-2", muestra: "Trabajo que ya brilla" },
+  { clase: "text-titulo-3 font-titulo", nombre: "titulo-3", muestra: "Meta Explorer" },
+  { clase: "text-destacado", nombre: "destacado", muestra: "Sitios web y software a la medida" },
+  { clase: "text-cuerpo", nombre: "cuerpo", muestra: "Te respondemos en menos de 24 horas." },
+  { clase: "text-pequeno", nombre: "pequeno", muestra: "Formularios, pie de página y fechas" },
+  { clase: "text-etiqueta font-semibold uppercase", nombre: "etiqueta", muestra: "Servicios" },
+];
+---
+
+<BaseLayout title="Guía de estilos · NetherStudios" noindex>
+  <main class="mx-auto flex max-w-6xl flex-col gap-seccion px-margen py-seccion">
+    <header class="flex flex-col gap-4">
+      <p class="text-etiqueta font-semibold uppercase text-tenue">NS-16 · Tokens</p>
+      <h1 class="text-titulo-1">Guía de estilos</h1>
+      <p class="text-destacado text-tenue">
+        Cambia el ancho de la ventana: los textos crecen de celular a escritorio.
+      </p>
+    </header>
+
+    <section class="flex flex-col gap-8">
+      <h2 class="text-titulo-2">Colores</h2>
+      <div class="grid grid-cols-2 gap-6 md:grid-cols-4">
+        {
+          colores.map((c) => (
+            <div class="flex flex-col gap-2">
+              <div class={`h-24 rounded-tarjeta border border-linea ${c.clase}`} />
+              <span class="text-pequeno font-semibold">{c.nombre}</span>
+              <span class="text-pequeno text-tenue">{c.hex}</span>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="flex flex-col gap-8">
+      <h2 class="text-titulo-2">Tipografía</h2>
+      {
+        tipos.map((t) => (
+          <div class="flex flex-col gap-1 border-b border-linea pb-6">
+            <span class="text-etiqueta font-semibold uppercase text-tenue">{t.nombre}</span>
+            <span class={t.clase}>{t.muestra}</span>
+          </div>
+        ))
+      }
+    </section>
+
+    <section class="flex flex-col gap-8">
+      <h2 class="text-titulo-2">Botones</h2>
+      <div class="flex flex-wrap items-center gap-6">
+        <a
+          href="#"
+          class="inline-flex min-h-14 items-center gap-2.5 rounded-boton bg-lila px-8 font-bold text-fondo transition-colors hover:bg-lila-claro active:bg-lila-oscuro"
+        >
+          <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"></path></svg>
+          WhatsApp
+        </a>
+        <a
+          href="#"
+          class="inline-flex min-h-14 items-center rounded-boton border border-tenue px-7 font-semibold text-texto transition-colors hover:border-texto hover:bg-white/5"
+        >
+          Agenda una llamada
+        </a>
+        <a href="#" class="inline-flex min-h-11 items-center font-semibold text-lila hover:text-lila-claro hover:underline hover:underline-offset-6">
+          Ver portafolio →
+        </a>
+      </div>
+      <p class="text-pequeno text-tenue">Usa la tecla Tab para ver el foco azul del teclado.</p>
+    </section>
+
+    <section class="flex flex-col items-center gap-4 rounded-panel bg-superficie px-10 py-14 text-center">
+      <h2 class="text-titulo-2">¿Platicamos?</h2>
+      <p class="text-cuerpo text-tenue">Panel de cierre con esquinas de 12 px.</p>
+    </section>
+  </main>
+</BaseLayout>

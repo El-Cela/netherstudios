@@ -1,14 +1,17 @@
 ---
+import { Font } from "astro:assets";
 import "../styles/global.css";
 
 interface Props {
   title: string;
   description?: string;
+  noindex?: boolean;
 }
 
 const {
   title,
   description = "Sitios web y software a la medida para tu negocio, desde Las Choapas, Veracruz.",
+  noindex = false,
 } = Astro.props;
 ---
 
@@ -19,10 +22,13 @@ const {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="theme-color" content="#0B0A12" />
+    <Font cssVariable="--font-libre-baskerville" preload />
+    <Font cssVariable="--font-josefin-sans" preload />
   </head>
-  <body class="min-h-screen antialiased">
+  <body class="min-h-screen bg-fondo font-texto text-texto antialiased">
     <slot />
   </body>
 </html>
