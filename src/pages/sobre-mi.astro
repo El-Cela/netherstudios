@@ -1,11 +1,92 @@
 ---
+// NS-28 · Página Sobre mí (diseños F-SobreMi y F-SobreMi-movil). Va en primera persona.
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
 import SitioLayout from "../layouts/SitioLayout.astro";
-import Proximamente from "../components/Proximamente.astro";
+import PanelCierre from "../components/PanelCierre.astro";
+
+// Foto: guarda tu foto como src/assets/sobre-mi/foto.jpg (o .png / .webp) y aparece sola.
+const fotos = import.meta.glob<{ default: ImageMetadata }>("../assets/sobre-mi/foto.{jpg,jpeg,png,webp}", {
+  eager: true,
+});
+const foto = Object.values(fotos)[0]?.default;
+
+const valores = ["Confiable.", "Cercano.", "Claro."];
+const tecnologias = ["PHP", "JavaScript", "CSS", "Astro", "Unity", "C#", "Blender", "Realidad virtual", "Realidad aumentada"];
+const mensaje = "Hola Carlos, vi tu sitio y me gustaría platicar sobre un proyecto.";
 ---
 
 <SitioLayout
-  title="Hola, soy Carlos · NetherStudios"
-  mensajeWhatsApp="Hola Carlos, vi tu sitio y me gustaría platicar sobre un proyecto."
+  title="Sobre mí · NetherStudios"
+  description="Soy Carlos Ángel González Cela, ingeniero en Sistemas Computacionales. Creo sitios web y software para negocios de mi región."
+  mensajeWhatsApp={mensaje}
 >
-  <Proximamente etiqueta="SOBRE MÍ" titulo="Hola, soy Carlos" />
+  <!-- Foto y presentación -->
+  <section class="flex flex-col gap-8 px-7 pb-10 pt-8 lg:grid lg:grid-cols-12 lg:items-center lg:gap-x-6 lg:px-margen lg:py-seccion">
+    <div class="lg:col-span-5">
+      <div class="relative aspect-[4/5] overflow-hidden rounded-tarjeta border border-linea bg-superficie">
+        {
+          foto ? (
+            <Image
+              src={foto}
+              alt="Carlos Ángel González Cela"
+              widths={[400, 700, 1000]}
+              sizes="(min-width: 1024px) 40vw, 100vw"
+              loading="eager"
+              class="size-full object-cover"
+            />
+          ) : (
+            <div class="flex size-full items-center justify-center bg-[radial-gradient(circle_at_50%_55%,rgb(180_140_255/0.18),transparent_60%)]">
+              <img src="/brand/netherstudios-isotipo-lila.svg" alt="" width="64" height="94" class="opacity-60" />
+            </div>
+          )
+        }
+      </div>
+    </div>
+
+    <div class="flex flex-col gap-4 lg:col-span-6 lg:col-start-7 lg:gap-7">
+      <p class="text-etiqueta font-semibold uppercase text-tenue">Sobre mí</p>
+      <h1 class="text-titulo-1">Hola, soy Carlos</h1>
+      <p class="text-destacado text-tenue">
+        Ingeniero en Sistemas Computacionales. Creo sitios web y software para negocios de mi región.
+      </p>
+      <p class="hidden text-cuerpo text-tenue lg:block">
+        Empecé a programar por amor a aprender y por la curiosidad de crear lo que imaginaba. Hoy ayudo a otros
+        negocios a dar vida a sus ideas.
+      </p>
+    </div>
+  </section>
+
+  <!-- Historia (en celular) y la frase de la medusa -->
+  <section class="flex flex-col gap-8 border-t border-superficie px-7 py-14 lg:grid lg:grid-cols-12 lg:gap-x-6 lg:px-margen lg:py-24">
+    <p class="text-cuerpo text-tenue lg:hidden">
+      Empecé a programar por amor a aprender y por la curiosidad de crear lo que imaginaba. Hoy ayudo a otros
+      negocios a dar vida a sus ideas.
+    </p>
+    <blockquote class="font-titulo text-titulo-3 leading-snug lg:col-span-10 lg:col-start-2 lg:text-center lg:text-[3rem]">
+      Como la medusa: el trabajo serio ocurre en lo profundo y el resultado brilla.
+    </blockquote>
+  </section>
+
+  <!-- Valores -->
+  <section aria-label="Cómo trabajo" class="border-t border-superficie px-7 py-14 text-center lg:px-margen lg:py-18 lg:text-left">
+    <ul class="flex flex-col gap-3.5 font-titulo text-titulo-3 lg:grid lg:grid-cols-3 lg:gap-6 lg:text-[2.5rem]">
+      {valores.map((v, i) => <li class={i === valores.length - 1 ? "text-lila" : ""}>{v}</li>)}
+    </ul>
+  </section>
+
+  <!-- Tecnologías -->
+  <section
+    aria-labelledby="titulo-tecnologias"
+    class="flex flex-col gap-5 px-7 pt-4 lg:grid lg:grid-cols-12 lg:gap-x-6 lg:px-margen lg:pt-18"
+  >
+    <h2 id="titulo-tecnologias" class="font-texto text-etiqueta font-semibold uppercase text-tenue lg:col-span-3">
+      Tecnologías
+    </h2>
+    <ul class="flex flex-wrap gap-2.5 text-pequeno lg:col-span-9 lg:col-start-4">
+      {tecnologias.map((t) => <li class="rounded-full border border-linea px-4.5 py-2">{t}</li>)}
+    </ul>
+  </section>
+
+  <PanelCierre titulo="Platiquemos" texto="Me encantaría escuchar tu idea." mensajeWhatsApp={mensaje} />
 </SitioLayout>
