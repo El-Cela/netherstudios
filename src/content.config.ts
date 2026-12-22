@@ -14,9 +14,18 @@ const proyectos = defineCollection({
       resumen: z.string(),
       /** Para los filtros del Portafolio (NS-25). "escolar" no tiene filtro: solo marca el origen del proyecto. */
       categorias: z.array(z.enum(["web", "software", "realidad-virtual", "escolar"])).min(1),
+      /** Línea bajo el título en la página del caso. */
+      descripcion: z.string(),
       cliente: z.string().optional(),
+      /** Tu rol en pocas palabras: "Desarrollador móvil". */
       rol: z.string(),
       tecnologias: z.array(z.string()),
+      /** El caso en frases cortas (NS-26). */
+      reto: z.string(),
+      solucion: z.string(),
+      /** Qué hiciste tú, en primera persona. */
+      miParte: z.string(),
+      resultado: z.string(),
       /** Enlace al proyecto en línea, si existe. */
       enlace: z.string().url().optional(),
       /** true si fue trabajo en equipo; el caso lo menciona. */
@@ -24,6 +33,12 @@ const proyectos = defineCollection({
       /** Imagen principal, guardada junto al .md (por ejemplo ./meisy/portada.webp). */
       portada: image().optional(),
       portadaAlt: z.string().default(""),
+      /** Video corto en /public (por ejemplo /proyectos/meta-explorer.mp4). Si existe, va en lugar de la portada en el caso. */
+      video: z.string().optional(),
+      /** Forma de la imagen o video principal del caso. 9/16 para videos de celular. */
+      proporcion: z.enum(["4/3", "4/5", "9/16", "16/9"]).default("4/3"),
+      /** Capturas extra del caso (se recomiendan 2). */
+      galeria: z.array(z.object({ imagen: image(), alt: z.string() })).default([]),
       /** 1 = tarjeta grande en Inicio, 2 y 3 = chicas. Sin número no aparece en Inicio. */
       destacado: z.union([z.literal(1), z.literal(2), z.literal(3)]).optional(),
       /** Orden en el Portafolio: menor número va primero. */

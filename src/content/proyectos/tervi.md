@@ -1,27 +1,16 @@
 ---
 titulo: TERVI
 resumen: Terapia física hecha juego
+descripcion: Rehabilitación física con realidad virtual.
 categorias: [software, realidad-virtual, escolar]
-rol: Diseño y desarrollo de la aplicación de realidad virtual, con sus entornos y ejercicios interactivos.
+rol: Desarrollador de realidad virtual
 tecnologias: [Unity, rv_allione, Blender]
+reto: Los ejercicios de terapia son monótonos y muchos pacientes los abandonan.
+solucion: Ejercicios en forma de juego en realidad virtual, conectados con una app y un sitio para el especialista.
+miParte: Diseñé y programé la aplicación de realidad virtual, con sus entornos y ejercicios.
+resultado: Prototipo funcional, hecho como proyecto académico en equipo.
 equipo: true
 orden: 4
 # Borrador hasta tener el permiso del equipo (NS-04)
 borrador: true
 ---
-
-## El reto
-
-Muchos pacientes abandonan la terapia física porque los ejercicios son monótonos y no ven su progreso. El terapeuta tampoco puede seguir lo que el paciente hace en casa.
-
-## La solución
-
-Un sistema de tres partes conectadas a una misma base de datos:
-
-- Una aplicación de realidad virtual con ejercicios para brazos y manos en forma de juego, que suma puntos por cada ejercicio.
-- Un sitio web donde el especialista registra pacientes y asigna rutinas.
-- Una app móvil donde el paciente ve sus ejercicios y su avance diario.
-
-## El resultado
-
-Un prototipo funcional, hecho como proyecto académico en equipo.
