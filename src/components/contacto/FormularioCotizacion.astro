@@ -1,0 +1,204 @@
+---
+// NS-29 · Formulario de cotización. Envía con Web3Forms al correo ligado a la clave de src/config/sitio.ts.
+// Antispam: campo trampa invisible (honeypot), tiempo mínimo de llenado y el filtro de Web3Forms.
+import { sitio } from "../../config/sitio";
+import { servicios } from "../../data/servicios";
+
+const campo =
+  "min-h-13 w-full rounded-boton border border-linea bg-fondo px-4 text-cuerpo text-texto placeholder:text-tenue/60 aria-invalid:border-aviso";
+const etiqueta = "flex flex-col gap-2 text-pequeno font-semibold";
+const error = "text-etiqueta font-normal text-aviso empty:hidden";
+---
+
+<form
+  action="https://api.web3forms.com/submit"
+  method="POST"
+  novalidate
+  id="formulario"
+  aria-labelledby="titulo-formulario"
+  class="scroll-mt-24 grid grid-cols-1 gap-5 rounded-panel bg-superficie p-6 sm:grid-cols-2 lg:p-12"
+  data-formulario
+>
+  <h2 id="titulo-formulario" class="font-texto text-etiqueta font-semibold uppercase text-tenue sm:col-span-2">
+    O déjanos un mensaje
+  </h2>
+
+  <input type="hidden" name="access_key" value={sitio.web3formsClave} />
+  <input type="hidden" name="subject" value="Nueva cotización desde el sitio" />
+  <input type="hidden" name="from_name" value="Sitio NetherStudios" />
+
+  <!-- Campo trampa: las personas no lo ven; los robots lo llenan y el mensaje se descarta -->
+  <div class="hidden" aria-hidden="true">
+    <label>No llenes este campo <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" /></label>
+  </div>
+
+  <div class="flex flex-col gap-2">
+  <label class={etiqueta}>
+    Tu nombre
+    <input class={campo} type="text" name="nombre" autocomplete="name" required minlength="2" maxlength="80" aria-describedby="error-nombre" />
+  </label>
+  <span id="error-nombre" class={error} data-error></span>
+  </div>
+
+  <div class="flex flex-col gap-2">
+  <label class={etiqueta}>
+    WhatsApp o correo
+    <input class={campo} type="text" name="contacto" autocomplete="email" inputmode="email" required maxlength="120" aria-describedby="error-contacto" />
+  </label>
+  <span id="error-contacto" class={error} data-error></span>
+  </div>
+
+  <div class="flex flex-col gap-2 sm:col-span-2">
+  <label class:list={[etiqueta, "sm:col-span-2"]}>
+    Servicio
+    <select class={campo} name="servicio" required aria-describedby="error-servicio">
+      {servicios.map((s) => <option value={s.nombre} data-id={s.id}>{s.nombre}</option>)}
+      <option value="No estoy seguro">No estoy seguro</option>
+    </select>
+  </label>
+  <span id="error-servicio" class={error} data-error></span>
+  </div>
+
+  <div class="flex flex-col gap-2 sm:col-span-2">
+  <label class:list={[etiqueta, "sm:col-span-2"]}>
+    ¿Qué necesitas?
+    <textarea
+      class:list={[campo, "min-h-32 resize-y py-3.5"]}
+      name="mensaje"
+      rows="4"
+      required
+      minlength="10"
+      maxlength="2000"
+      placeholder="Cuéntanos de tu negocio y qué te gustaría lograr."
+      aria-describedby="error-mensaje"></textarea>
+  </label>
+  <span id="error-mensaje" class={error} data-error></span>
+  </div>
+
+  <div class="flex flex-col gap-2 sm:col-span-2">
+    <label class="flex items-center gap-3 text-pequeno text-tenue">
+      <input type="checkbox" name="privacidad" value="Aceptado" required class="size-5 flex-none accent-lila" aria-describedby="error-privacidad" />
+      <span>Acepto el <a href="/aviso-de-privacidad" target="_blank" rel="noopener">aviso de privacidad</a>.</span>
+    </label>
+    <span id="error-privacidad" class={error} data-error></span>
+  </div>
+
+  <div class="flex flex-col items-start gap-4 sm:col-span-2">
+    <button
+      type="submit"
+      class="inline-flex min-h-13 items-center justify-center rounded-boton border border-tenue px-7 font-semibold text-texto transition-colors hover:border-texto hover:bg-white/5 disabled:cursor-wait disabled:opacity-60"
+      data-enviar
+    >
+      Enviar mensaje
+    </button>
+    <p role="status" aria-live="polite" class="text-pequeno empty:hidden" data-estado></p>
+  </div>
+</form>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>("[data-formulario]");
+
+  if (form) {
+    const boton = form.querySelector<HTMLButtonElement>("[data-enviar]")!;
+    const estado = form.querySelector<HTMLElement>("[data-estado]")!;
+    const abierto = Date.now();
+
+    // Si viene de "Cotizar" en Servicios (?servicio=software), se elige ese servicio
+    const elegido = new URLSearchParams(location.search).get("servicio");
+    if (elegido) {
+      const opcion = form.querySelector<HTMLOptionElement>(`option[data-id="${CSS.escape(elegido)}"]`);
+      if (opcion) opcion.selected = true;
+    }
+
+    const esCorreo = (v: string) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+    const esTelefono = (v: string) => v.replace(/[\s()+-]/g, "").replace(/^52/, "").length === 10 && /^[\d\s()+-]+$/.test(v);
+
+    const reglas: Record<string, (el: HTMLInputElement | HTMLTextAreaElement) => string> = {
+      nombre: (el) => (el.value.trim().length < 2 ? "Escribe tu nombre." : ""),
+      contacto: (el) => {
+        const v = el.value.trim();
+        if (!v) return "Escribe tu WhatsApp o tu correo para poder responderte.";
+        return esCorreo(v) || esTelefono(v) ? "" : "Revisa el dato: escribe un correo o un WhatsApp de 10 dígitos.";
+      },
+      mensaje: (el) => (el.value.trim().length < 10 ? "Cuéntanos un poco más (al menos 10 letras)." : ""),
+      privacidad: (el) => ((el as HTMLInputElement).checked ? "" : "Para enviar, acepta el aviso de privacidad."),
+    };
+
+    function validar(el: HTMLInputElement | HTMLTextAreaElement): boolean {
+      const regla = reglas[el.name];
+      if (!regla) return true;
+      const mensaje = regla(el);
+      const caja = document.getElementById(`error-${el.name}`);
+      if (caja) caja.textContent = mensaje;
+      el.setAttribute("aria-invalid", mensaje ? "true" : "false");
+      return !mensaje;
+    }
+
+    // Al salir de un campo que ya marcó error, se vuelve a revisar
+    form.addEventListener("focusout", (e) => {
+      const el = e.target as HTMLInputElement;
+      if (el.getAttribute("aria-invalid") === "true") validar(el);
+    });
+    form.addEventListener("change", (e) => {
+      const el = e.target as HTMLInputElement;
+      if (el.name === "privacidad") validar(el);
+    });
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      estado.textContent = "";
+      estado.className = "text-pequeno empty:hidden";
+
+      const campos = [...form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>("[name=nombre],[name=contacto],[name=mensaje],[name=privacidad]")];
+      const malos = campos.filter((el) => !validar(el));
+      if (malos.length) {
+        malos[0].focus();
+        return;
+      }
+
+      const datos = new FormData(form);
+
+      // Antispam: campo trampa lleno o enviado en menos de 3 segundos = robot. Se finge éxito.
+      if (datos.get("botcheck") || Date.now() - abierto < 3000) {
+        form.reset();
+        estado.textContent = "¡Gracias! Te respondemos en menos de 24 horas.";
+        return;
+      }
+
+      if (!datos.get("access_key")) {
+        estado.textContent = "El formulario todavía no está configurado. Escríbenos por WhatsApp, por favor.";
+        estado.classList.add("text-aviso");
+        return;
+      }
+
+      const contacto = String(datos.get("contacto")).trim();
+      // Si dejó correo, al responder desde tu bandeja le contestas directo a esa persona
+      if (esCorreo(contacto)) datos.set("replyto", contacto);
+
+      boton.disabled = true;
+      boton.textContent = "Enviando…";
+
+      try {
+        const r = await fetch(form.action, {
+          method: "POST",
+          headers: { Accept: "application/json" },
+          body: datos,
+        });
+        const json = await r.json().catch(() => ({}));
+        if (!r.ok || json.success === false) throw new Error(json.message || "Error al enviar");
+
+        form.reset();
+        estado.textContent = "¡Listo! Recibimos tu mensaje. Te respondemos en menos de 24 horas.";
+        estado.classList.add("text-lila");
+        // Evento para Google Analytics (se conecta en la historia de analítica)
+        (window as any).gtag?.("event", "formulario_enviado");
+      } catch {
+        estado.textContent = "No se pudo enviar. Revisa tu conexión e inténtalo de nuevo, o escríbenos por WhatsApp.";
+        estado.classList.add("text-aviso");
+      } finally {
+        boton.disabled = false;
+        boton.textContent = "Enviar mensaje";
+      }
+    });
+  }
+</script>

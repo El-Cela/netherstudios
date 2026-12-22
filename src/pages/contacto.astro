@@ -1,12 +1,94 @@
 ---
+// Página de Contacto (diseños F-Contacto y F-Contacto-movil).
+// NS-29: formulario de cotización. NS-30: agenda de Google Calendar (sección #agenda).
 import SitioLayout from "../layouts/SitioLayout.astro";
-import Proximamente from "../components/Proximamente.astro";
+import Boton from "../components/Boton.astro";
+import FormularioCotizacion from "../components/contacto/FormularioCotizacion.astro";
+import { sitio, enlaceWhatsApp } from "../config/sitio";
+
+const mensaje = "Hola, quiero cotizar un proyecto.";
 ---
 
 <SitioLayout
-  title="¿Platicamos? · NetherStudios"
-  mensajeWhatsApp="Hola, quiero cotizar un proyecto."
+  title="Contacto · NetherStudios"
+  description="Escríbenos por WhatsApp, déjanos un mensaje o agenda una llamada. Te respondemos en menos de 24 horas."
+  mensajeWhatsApp={mensaje}
   sinWhatsAppFlotante
 >
-  <Proximamente etiqueta="CONTACTO" titulo="¿Platicamos?" />
+  <section class="cabecera-contacto flex flex-col gap-10 px-7 pb-14 pt-18 lg:grid lg:grid-cols-12 lg:items-start lg:gap-x-6 lg:px-margen lg:py-seccion">
+    <div class="flex flex-col gap-4 lg:col-span-5 lg:gap-7">
+      <p class="text-etiqueta font-semibold uppercase text-tenue">Contacto</p>
+      <h1 class="text-titulo-1">¿Platicamos?</h1>
+      <p class="text-destacado text-tenue">Te respondemos en menos de 24 horas.</p>
+      <div class="mt-4 flex flex-col items-stretch gap-3 lg:mt-2 lg:items-start">
+        <Boton href={enlaceWhatsApp(mensaje)} icono="whatsapp">WhatsApp</Boton>
+        <Boton href="#agenda" variante="texto">o agenda una llamada ↓</Boton>
+      </div>
+      <p class="mt-6 hidden text-pequeno text-tenue lg:block">
+        Las Choapas, Veracruz · remoto en todo México<br />
+        <a href={`mailto:${sitio.correo}`} class="text-tenue hover:text-texto">{sitio.correo}</a>
+      </p>
+    </div>
+
+    <div class="lg:col-span-6 lg:col-start-7">
+      <FormularioCotizacion />
+    </div>
+  </section>
+
+  <section
+    id="agenda"
+    aria-labelledby="titulo-agenda"
+    class="scroll-mt-20 flex flex-col gap-8 border-t border-superficie px-7 pb-18 pt-14 lg:grid lg:grid-cols-12 lg:gap-x-6 lg:px-margen lg:pb-seccion lg:pt-24"
+  >
+    <div class="flex flex-col gap-4 lg:col-span-4">
+      <p class="text-etiqueta font-semibold uppercase text-tenue">Agenda una llamada</p>
+      <h2 id="titulo-agenda" class="text-titulo-2">Elige día y hora</h2>
+      <p class="text-cuerpo text-tenue">Una llamada de 30 minutos para conocer tu proyecto.</p>
+    </div>
+
+    <div class="lg:col-span-7 lg:col-start-6">
+      {
+        sitio.agendaUrl ? (
+          <div class="flex flex-col gap-4">
+            <iframe
+              src={sitio.agendaUrl}
+              title="Agenda de citas de NetherStudios"
+              loading="lazy"
+              class="h-[48rem] w-full rounded-tarjeta border border-linea bg-white lg:h-[37.5rem]"
+            />
+            <a href={sitio.agendaUrl.replace("?gv=true", "")} target="_blank" rel="noopener" class="self-start text-pequeno font-semibold">
+              Abrir la agenda en otra pestaña ↗
+            </a>
+          </div>
+        ) : (
+          <div class="flex min-h-64 flex-col items-center justify-center gap-4 rounded-tarjeta border border-dashed border-linea p-8 text-center">
+            <p class="text-tenue">La agenda en línea estará disponible pronto.</p>
+            <Boton href={enlaceWhatsApp("Hola, quiero agendar una llamada.")} variante="borde" icono="whatsapp">
+              Agenda por WhatsApp
+            </Boton>
+          </div>
+        )
+      }
+    </div>
+
+    <p class="text-pequeno text-tenue lg:hidden">
+      Las Choapas, Veracruz · remoto en todo México<br />
+      <a href={`mailto:${sitio.correo}`} class="text-tenue hover:text-texto">{sitio.correo}</a>
+    </p>
+  </section>
 </SitioLayout>
+
+<style>
+  .cabecera-contacto {
+    background:
+      radial-gradient(ellipse 70% 35% at 50% 15%, rgb(180 140 255 / 0.18), transparent 70%),
+      linear-gradient(180deg, #0b0a12 0%, #0f1226 50%, #0b0a12 100%);
+  }
+  @media (min-width: 1024px) {
+    .cabecera-contacto {
+      background:
+        radial-gradient(ellipse 30% 50% at 20% 35%, rgb(180 140 255 / 0.18), transparent 70%),
+        linear-gradient(180deg, #0b0a12 0%, #0f1226 60%, #0b0a12 100%);
+    }
+  }
+</style>
