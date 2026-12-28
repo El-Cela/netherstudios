@@ -48,4 +48,23 @@ const proyectos = defineCollection({
     }),
 });
 
-export const collections = { proyectos };
+const blog = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/blog" }),
+  schema: ({ image }) =>
+    z.object({
+      titulo: z.string(),
+      /** Resumen de 1 o 2 frases. Lo usa Google en los resultados de búsqueda. */
+      descripcion: z.string().max(170),
+      /** Fecha de publicación: 2027-04-12 */
+      fecha: z.coerce.date(),
+      actualizado: z.coerce.date().optional(),
+      /** Las mismas categorías que los servicios. */
+      categoria: z.enum(["sitios-web", "software", "automatizacion"]),
+      portada: image().optional(),
+      portadaAlt: z.string().default(""),
+      /** true = se ve en `npm run dev` pero no se publica. */
+      borrador: z.boolean().default(false),
+    }),
+});
+
+export const collections = { proyectos, blog };

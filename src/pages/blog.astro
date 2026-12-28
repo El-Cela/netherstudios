@@ -1,11 +1,112 @@
 ---
+// NS-33 · Lista de artículos del blog con filtros por categoría (diseños F-Blog y F-Blog-movil).
 import SitioLayout from "../layouts/SitioLayout.astro";
-import Proximamente from "../components/Proximamente.astro";
+import CabeceraPagina from "../components/CabeceraPagina.astro";
+import PanelCierre from "../components/PanelCierre.astro";
+import {
+  obtenerArticulos,
+  categorias,
+  nombreCategoria,
+  minutosLectura,
+  formatearFecha,
+  fechaISO,
+  enlaceArticulo,
+} from "../lib/blog";
+
+const articulos = await obtenerArticulos();
+const filtros = [{ id: "todos", texto: "Todos" }, ...categorias];
+const mensaje = "Hola, vi su blog y tengo una pregunta.";
 ---
 
 <SitioLayout
-  title="Ideas para tu negocio · NetherStudios"
-  mensajeWhatsApp="Hola, vi su blog y tengo una pregunta."
+  title="Blog · NetherStudios"
+  description="Ideas para que tu negocio crezca con sitios web, software a la medida y automatización."
+  mensajeWhatsApp={mensaje}
 >
-  <Proximamente etiqueta="BLOG" titulo="Ideas para tu negocio" />
+  <CabeceraPagina etiqueta="Blog" titulo="Ideas para tu negocio" />
+
+  {
+    articulos.length > 0 && (
+      <div class="px-7 pb-8 lg:px-margen lg:pb-10">
+        <div role="group" aria-label="Filtrar artículos" class="flex flex-wrap gap-2 lg:gap-2.5">
+          {filtros.map((f, i) => (
+            <button
+              type="button"
+              data-filtro={f.id}
+              aria-pressed={i === 0 ? "true" : "false"}
+              class="min-h-11 rounded-full border border-linea px-4 text-pequeno text-texto transition-colors hover:border-lila aria-pressed:border-lila aria-pressed:bg-lila aria-pressed:font-bold aria-pressed:text-fondo lg:px-5"
+            >
+              {f.texto}
+            </button>
+          ))}
+        </div>
+        <p class="sr-only" aria-live="polite" data-conteo />
+      </div>
+    )
+  }
+
+  <section aria-label="Artículos" class="px-7 pb-18 lg:px-margen lg:pb-10">
+    {
+      articulos.length === 0 ? (
+        <p class="text-destacado text-tenue">Pronto publicaremos el primer artículo.</p>
+      ) : (
+        <ul class="lista-blog border-b border-linea">
+          {articulos.map((a) => (
+            <li data-categoria={a.data.categoria}>
+              <article class="group relative flex flex-col gap-2 border-t border-linea py-6 lg:grid lg:grid-cols-12 lg:items-center lg:gap-x-6 lg:py-9">
+                <p class="text-etiqueta font-semibold uppercase text-lila lg:col-span-3">
+                  {nombreCategoria(a.data.categoria)} · {minutosLectura(a)} min
+                </p>
+                <h2 class="text-destacado leading-snug lg:col-span-6 lg:text-titulo-3">
+                  <a href={enlaceArticulo(a)} class="text-texto no-underline after:absolute after:inset-0">
+                    {a.data.titulo}
+                  </a>
+                </h2>
+                <time datetime={fechaISO(a.data.fecha)} class="text-etiqueta text-tenue lg:col-span-2 lg:text-pequeno">
+                  {formatearFecha(a.data.fecha)}
+                </time>
+                <span
+                  aria-hidden="true"
+                  class="hidden justify-self-end text-titulo-3 text-lila transition-transform group-hover:translate-x-1 lg:col-span-1 lg:block"
+                >
+                  →
+                </span>
+              </article>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+    <p hidden data-vacio class="pt-6 text-destacado text-tenue">Pronto habrá artículos de este tema.</p>
+  </section>
+
+  <PanelCierre titulo="¿Tienes una duda?" texto="Pregúntanos sin compromiso." mensajeWhatsApp={mensaje} />
 </SitioLayout>
+
+<script>
+  const botones = document.querySelectorAll<HTMLButtonElement>("[data-filtro]");
+  const items = document.querySelectorAll<HTMLLIElement>(".lista-blog > li");
+  const conteo = document.querySelector<HTMLElement>("[data-conteo]");
+  const vacio = document.querySelector<HTMLElement>("[data-vacio]");
+
+  function aplicar(filtro: string, anunciar = true) {
+    let visibles = 0;
+    items.forEach((li) => {
+      const entra = filtro === "todos" || li.dataset.categoria === filtro;
+      li.hidden = !entra;
+      if (entra) visibles++;
+    });
+    botones.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.filtro === filtro)));
+    if (vacio) vacio.hidden = visibles > 0;
+    if (conteo && anunciar) conteo.textContent = `${visibles} ${visibles === 1 ? "artículo" : "artículos"}`;
+
+    const url = new URL(location.href);
+    if (filtro === "todos") url.searchParams.delete("tema");
+    else url.searchParams.set("tema", filtro);
+    history.replaceState(null, "", url);
+  }
+
+  botones.forEach((b) => b.addEventListener("click", () => aplicar(b.dataset.filtro ?? "todos")));
+  const inicial = new URLSearchParams(location.search).get("tema");
+  if (inicial && [...botones].some((b) => b.dataset.filtro === inicial)) aplicar(inicial, false);
+</script>
