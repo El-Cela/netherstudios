@@ -67,8 +67,9 @@ const altOG = imagen ? imagenAlt || title : "NetherStudios · De lo profundo nac
     {modificado && <meta property="article:modified_time" content={modificado.toISOString()} />}
     <meta name="twitter:card" content="summary_large_image" />
 
-    <Font cssVariable="--font-libre-baskerville" preload />
-    <Font cssVariable="--font-josefin-sans" preload />
+    <!-- NS-42: solo se precargan las 2 variantes que se ven al abrir la página (antes eran 14 archivos) -->
+    <Font cssVariable="--font-libre-baskerville" preload={[{ weight: "400", style: "normal", subset: "latin" }]} />
+    <Font cssVariable="--font-josefin-sans" preload={[{ weight: "400", style: "normal", subset: "latin" }]} />
     <slot name="head" />
     <Analitica />
   </head>
