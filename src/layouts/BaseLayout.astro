@@ -3,6 +3,7 @@
 import { Font, getImage } from "astro:assets";
 import type { ImageMetadata } from "astro";
 import "../styles/global.css";
+import Analitica from "../components/Analitica.astro";
 
 export interface SeoProps {
   title: string;
@@ -69,6 +70,7 @@ const altOG = imagen ? imagenAlt || title : "NetherStudios · De lo profundo nac
     <Font cssVariable="--font-libre-baskerville" preload />
     <Font cssVariable="--font-josefin-sans" preload />
     <slot name="head" />
+    <Analitica />
   </head>
   <body class="min-h-screen bg-fondo font-texto text-texto antialiased">
     <slot />

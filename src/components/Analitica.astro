@@ -1,0 +1,41 @@
+---
+// NS-41 · Google Analytics 4 con eventos de contacto:
+//   clic_whatsapp      → clic en cualquier botón o enlace de WhatsApp
+//   formulario_enviado → formulario de cotización enviado con éxito (lo manda FormularioCotizacion)
+//   clic_agendar       → clic en "Agenda una llamada" o en la agenda de Google
+// Solo se carga en el sitio publicado y si hay un ID en src/config/analitica.ts.
+import { ga4Id } from "../config/analitica";
+
+const activo = Boolean(ga4Id) && import.meta.env.PROD;
+---
+
+{
+  activo && (
+    <>
+      <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${ga4Id}`} />
+      <script is:inline define:vars={{ ga4Id }}>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() {
+          dataLayer.push(arguments);
+        }
+        window.gtag = gtag;
+        gtag("js", new Date());
+        gtag("config", ga4Id);
+
+        // Un solo "escucha" para todos los clics del sitio
+        document.addEventListener("click", function (e) {
+          var a = e.target.closest && e.target.closest("a");
+          if (!a) return;
+          var href = a.getAttribute("href") || "";
+          var datos = { pagina: location.pathname, texto: (a.textContent || a.getAttribute("aria-label") || "").trim().slice(0, 60) };
+
+          if (href.indexOf("wa.me/") !== -1 || href.indexOf("whatsapp") !== -1) {
+            gtag("event", "clic_whatsapp", datos);
+          } else if (href.indexOf("#agenda") !== -1 || href.indexOf("calendar.google.com") !== -1) {
+            gtag("event", "clic_agendar", datos);
+          }
+        });
+      </script>
+    </>
+  )
+}
