@@ -5,10 +5,10 @@ export const sitio = {
   frase: "De lo profundo nace lo perfecto",
   descripcionCorta:
     "Sitios web y software a la medida desde Las Choapas, Veracruz, y en remoto.",
-  correo: "contacto@netherstudios.com.mx",
+    // Por crear "contacto@netherstudios.com.mx"
+  correo: "celaempresas@gmail.com",
 
-  // WhatsApp: 52 (México) + tus 10 dígitos, sin espacios ni signos.
-  // Ejemplo: "529231234567". Mientras esté vacío, los botones llevan a /contacto.
+  // WhatsApp: 52 (México) + 10 dígitos, sin espacios ni signos.
   whatsapp: "529232318392",
 
   // Clave de Web3Forms para el formulario de cotización (NS-29).
@@ -16,12 +16,10 @@ export const sitio = {
   // Es pública por diseño: va en el HTML y solo sirve para mandarte mensajes a ti.
   web3formsClave: "94763652-e786-4fc2-b63c-209ccd9d5caa",
 
-  // Enlace de tu página de citas de Google Calendar (NS-30).
-  // Copia solo lo que está entre comillas en src="..." del código de inserción de Google.
-  // Se ve así: "https://calendar.google.com/calendar/appointments/schedules/AbC123...?gv=true"
+  // Enlace de Google Calendar (NS-30).
   agendaUrl: "https://calendar.google.com/calendar/appointments/schedules/AcZssZ1z0WwVu6yMpiL4nEvorFrbBiFV0dzBY3VsnuzlrYKH-Y4qs6avIu_BRMjbNaC5hIwibLxkyFtv?gv=true",
 
-  // Secciones que todavía no están listas. Cambia a true para mostrarlas en el menú y en Google.
+  // Secciones que todavía no están listas. Cambiar a true para mostrarlas en el menú y en Google.
   secciones: {
     noticias: false,
   },

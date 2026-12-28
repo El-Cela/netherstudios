@@ -4,12 +4,13 @@ import { sitio, menu, enlaceWhatsApp } from "../config/sitio";
 
 const anio = new Date().getFullYear();
 
+// NS-46: una red sin enlace en sitio.ts no se muestra (antes llevaba a "#", un enlace que no hacía nada)
 const redes = [
-  { nombre: "Facebook", icono: "facebook", href: sitio.redes.facebook || "#" },
-  { nombre: "TikTok", icono: "tiktok", href: sitio.redes.tiktok || "#" },
+  { nombre: "Facebook", icono: "facebook", href: sitio.redes.facebook as string },
+  { nombre: "TikTok", icono: "tiktok", href: sitio.redes.tiktok as string },
   { nombre: "Correo", icono: "correo", href: `mailto:${sitio.correo}` },
   { nombre: "WhatsApp", icono: "whatsapp", href: enlaceWhatsApp() },
-] as const;
+].filter((r) => r.href) as { nombre: string; icono: "facebook" | "tiktok" | "correo" | "whatsapp"; href: string }[];
 ---
 
 <footer class="bg-superficie px-7 pb-10 pt-14 text-pequeno lg:px-margen lg:pt-16">

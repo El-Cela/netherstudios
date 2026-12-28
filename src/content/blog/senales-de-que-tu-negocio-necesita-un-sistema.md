@@ -4,7 +4,7 @@ descripcion: Si pierdes ventas, inventario o tiempo por llevar todo en papel o e
 fecha: 2027-04-21
 categoria: software
 # Quita esta línea cuando revises el artículo y quieras publicarlo
-borrador: false
+# borrador: true
 ---
 
 Casi todos los negocios empiezan igual: una libreta para las ventas, otra para los pedidos y, con suerte, un archivo de Excel para el inventario. Al principio funciona. Pero el negocio crece, llegan más clientes y más empleados, y un día te das cuenta de que pasas más tiempo buscando datos que atendiendo a tus clientes.

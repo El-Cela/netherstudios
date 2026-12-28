@@ -4,7 +4,7 @@ descripcion: Recordatorios, reportes, pedidos y más. Conoce las tareas repetiti
 fecha: 2027-04-26
 categoria: automatizacion
 # Quita esta línea cuando revises el artículo y quieras publicarlo
-borrador: false
+# borrador: true 
 ---
 
 Mandar el mismo mensaje a diez clientes. Copiar los datos de un pedido de WhatsApp a una libreta. Armar el reporte de ventas cada viernes. Recordarle a cada paciente su cita del día siguiente. Son tareas pequeñas, pero sumadas se comen horas de tu semana.
