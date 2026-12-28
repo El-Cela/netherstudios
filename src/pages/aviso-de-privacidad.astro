@@ -1,10 +1,136 @@
 ---
+// NS-31 · Aviso de privacidad integral, según el artículo 15 de la Ley Federal de Protección de Datos
+// Personales en Posesión de los Particulares (DOF 20-03-2025).
+// Revisa los datos de esta sección antes de publicar. Si cambias el aviso, actualiza la fecha.
 import SitioLayout from "../layouts/SitioLayout.astro";
-import Proximamente from "../components/Proximamente.astro";
+import CabeceraPagina from "../components/CabeceraPagina.astro";
+
+const responsable = {
+  nombre: "Carlos Ángel González Cela",
+  marca: "NetherStudios",
+  // La ley pide domicilio del responsable. Escribe el domicilio donde puedes recibir notificaciones.
+  domicilio: "Las Choapas, Veracruz, México",
+  // Correo que revisas. Cuando exista contacto@netherstudios.com.mx (NS-05), cámbialo aquí.
+  correo: "celaempresas@gmail.com",
+};
+const actualizado = "27 de diciembre de 2026";
 ---
 
 <SitioLayout
   title="Aviso de privacidad · NetherStudios"
+  description="Cómo NetherStudios usa y protege los datos personales que nos compartes en este sitio."
 >
-  <Proximamente etiqueta="LEGAL" titulo="Aviso de privacidad" />
+  <CabeceraPagina etiqueta="Legal" titulo="Aviso de privacidad" subtitulo={`Última actualización: ${actualizado}`} />
+
+  <article class="aviso px-7 pb-18 pt-4 lg:grid lg:grid-cols-12 lg:gap-x-6 lg:px-margen lg:pb-seccion">
+    <div class="flex flex-col gap-5 lg:col-span-8 lg:col-start-3">
+      <h2>Quién es responsable de tus datos</h2>
+      <p>
+        {responsable.nombre}, quien opera bajo la marca {responsable.marca}, con domicilio en {responsable.domicilio},
+        es responsable del uso y protección de tus datos personales. Para cualquier tema de privacidad escríbenos a
+        <a href={`mailto:${responsable.correo}`}>{responsable.correo}</a>.
+      </p>
+
+      <h2>Qué datos usamos</h2>
+      <p>Solo los que tú nos das al contactarnos:</p>
+      <ul>
+        <li>En el formulario de cotización: tu nombre, tu WhatsApp o correo, el servicio que te interesa y tu mensaje.</li>
+        <li>Al agendar una llamada: tu nombre, tu correo y la fecha y hora que elijas.</li>
+        <li>Al escribirnos por WhatsApp o correo: tu nombre, tu número o correo y lo que nos compartas en la conversación.</li>
+      </ul>
+      <p>No te pedimos datos personales sensibles, como datos de salud, religión u origen étnico. Por favor, no los incluyas en tus mensajes.</p>
+
+      <h2>Para qué los usamos</h2>
+      <p>Usamos tus datos para:</p>
+      <ul>
+        <li>Responder tus mensajes y preguntas.</li>
+        <li>Preparar y enviarte una cotización.</li>
+        <li>Agendar, confirmar y atender llamadas o reuniones.</li>
+        <li>Darte el servicio que contrates, si decides trabajar con nosotros.</li>
+      </ul>
+      <p>
+        Estas finalidades son necesarias para atender lo que nos pides. No usamos tus datos para publicidad ni para
+        otros fines. Si algún día quisiéramos hacerlo, te pediríamos tu consentimiento antes.
+      </p>
+
+      <h2>Con quién se comparten</h2>
+      <p>
+        No vendemos ni compartimos tus datos con otras empresas para sus propios fines. Para que el sitio funcione usamos
+        estos servicios, que tratan los datos solo para darnos el servicio:
+      </p>
+      <ul>
+        <li>Web3Forms, que entrega a nuestro correo los mensajes del formulario.</li>
+        <li>Google (Calendar y Gmail), para la agenda de citas y el correo.</li>
+        <li>WhatsApp, cuando eliges escribirnos por ese medio.</li>
+        <li>Cloudflare, que aloja este sitio.</li>
+      </ul>
+      <p>Solo entregaríamos tus datos a una autoridad si una ley o una orden judicial nos obliga.</p>
+
+      <h2>Cuánto tiempo los guardamos</h2>
+      <p>
+        Guardamos tus datos mientras atendemos tu solicitud o damos el servicio, y después solo el tiempo que la ley nos
+        obligue. Pasado ese tiempo, los borramos.
+      </p>
+
+      <h2>Tus derechos ARCO</h2>
+      <p>
+        Puedes pedirnos en cualquier momento <strong>acceder</strong> a tus datos, <strong>rectificarlos</strong> si
+        están mal, <strong>cancelarlos</strong> o <strong>oponerte</strong> a su uso. También puedes retirar tu
+        consentimiento o pedirnos que limitemos su uso.
+      </p>
+      <p>Para hacerlo, escríbenos a <a href={`mailto:${responsable.correo}`}>{responsable.correo}</a> con:</p>
+      <ul>
+        <li>Tu nombre y un medio para responderte.</li>
+        <li>Qué derecho quieres ejercer y sobre qué datos.</li>
+        <li>Algo que nos ayude a ubicar tus datos, por ejemplo la fecha en que nos escribiste.</li>
+      </ul>
+      <p>
+        Te respondemos en un máximo de 20 días hábiles y, si procede, aplicamos el cambio en los 15 días hábiles
+        siguientes. Este trámite es gratuito.
+      </p>
+      <p>
+        Si consideras que no atendimos bien tu solicitud, puedes acudir a la Secretaría Anticorrupción y Buen Gobierno,
+        autoridad en materia de protección de datos personales.
+      </p>
+
+      <h2>Cookies y estadísticas</h2>
+      <p>
+        Este sitio no usa cookies propias para identificarte. Si más adelante agregamos herramientas de estadísticas de
+        visitas, lo indicaremos aquí antes de activarlas.
+      </p>
+
+      <h2>Cambios a este aviso</h2>
+      <p>
+        Si cambiamos este aviso, publicaremos la nueva versión en esta misma página con su fecha de actualización.
+      </p>
+    </div>
+  </article>
 </SitioLayout>
+
+<style>
+  .aviso h2 {
+    margin-top: 1.75rem;
+    font-size: var(--text-titulo-3);
+  }
+  .aviso h2:first-child {
+    margin-top: 0;
+  }
+  .aviso p,
+  .aviso li {
+    color: var(--color-tenue);
+  }
+  .aviso strong {
+    color: var(--color-texto);
+    font-weight: 600;
+  }
+  .aviso ul {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding-left: 1.25rem;
+    list-style: disc;
+  }
+  .aviso li::marker {
+    color: var(--color-lila);
+  }
+</style>
