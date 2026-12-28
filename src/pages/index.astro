@@ -5,12 +5,15 @@ import ServiciosInicio from "../components/inicio/ServiciosInicio.astro";
 import ProyectosInicio from "../components/inicio/ProyectosInicio.astro";
 import FrasesInicio from "../components/inicio/FrasesInicio.astro";
 import PanelCierre from "../components/PanelCierre.astro";
+import DatosEstructurados from "../components/DatosEstructurados.astro";
+import { esquemaNegocio } from "../lib/esquemas";
 ---
 
 <SitioLayout
   title="NetherStudios · Sitios web y software a la medida"
   description="Sitios web y software a la medida para pequeñas y medianas empresas, desde Las Choapas, Veracruz."
 >
+  <DatosEstructurados slot="head" datos={esquemaNegocio(Astro.site!)} />
   <PortadaInicio />
   <ServiciosInicio />
   <ProyectosInicio />

@@ -4,6 +4,8 @@ import { Image } from "astro:assets";
 import { render } from "astro:content";
 import SitioLayout from "../../layouts/SitioLayout.astro";
 import PanelCierre from "../../components/PanelCierre.astro";
+import DatosEstructurados from "../../components/DatosEstructurados.astro";
+import { esquemaArticulo } from "../../lib/esquemas";
 import {
   obtenerArticulos,
   nombreCategoria,
@@ -45,6 +47,16 @@ const mensaje = `Hola, leí su artículo "${d.titulo}" y tengo una pregunta.`;
   imagen={d.portada}
   imagenAlt={d.portadaAlt}
 >
+  <DatosEstructurados
+    slot="head"
+    datos={esquemaArticulo(Astro.site!, {
+      titulo: d.titulo,
+      descripcion: d.descripcion,
+      ruta: `/blog/${articulo.id}/`,
+      publicado: d.fecha,
+      modificado: d.actualizado,
+    })}
+  />
   <article>
     <header class="flex flex-col gap-6 px-7 pb-10 pt-6 lg:grid lg:grid-cols-12 lg:gap-x-6 lg:px-margen lg:py-18">
       <div class="lg:col-span-12">

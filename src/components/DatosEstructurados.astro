@@ -1,0 +1,9 @@
+---
+// Inserta datos estructurados (JSON-LD) en el <head>. Uso: <DatosEstructurados slot="head" datos={...} />
+interface Props {
+  datos: object;
+}
+const { datos } = Astro.props;
+---
+
+<script type="application/ld+json" set:html={JSON.stringify(datos)} />
