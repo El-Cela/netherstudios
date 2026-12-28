@@ -1,6 +1,7 @@
 ---
 // Panel de cierre que va al final de cada página: invita a escribir o agendar.
 import Boton from "./Boton.astro";
+import PuntosLuz from "./PuntosLuz.astro";
 import { enlaceWhatsApp } from "../config/sitio";
 
 interface Props {
@@ -29,6 +30,7 @@ const {
       class="absolute -top-40 left-1/2 -z-10 size-[28rem] -translate-x-1/2 rounded-full bg-lila/12 blur-3xl"
     >
     </div>
+    <PuntosLuz cantidad={6} semilla={titulo.length + 3} />
     <h2 class="text-titulo-2">{titulo}</h2>
     <p class="max-w-xl text-cuerpo text-tenue">{texto}</p>
     <div class="mt-2 flex w-full flex-col items-center gap-3 sm:w-auto sm:flex-row sm:gap-4 lg:mt-3">

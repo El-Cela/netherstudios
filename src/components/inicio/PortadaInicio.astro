@@ -1,6 +1,7 @@
 ---
 // NS-20 · Sección principal de Inicio (diseños F-Inicio y F-Inicio-movil).
 import Boton from "../Boton.astro";
+import PuntosLuz from "../PuntosLuz.astro";
 import { enlaceWhatsApp } from "../../config/sitio";
 
 interface Props {
@@ -9,7 +10,7 @@ interface Props {
 
 const { mensajeWhatsApp } = Astro.props;
 
-// Puntos de luz: posición, tamaño, color y opacidad. En NS-37 empezarán a flotar.
+// Puntos de luz: posición, tamaño, color y opacidad. Cada uno flota a su ritmo (PuntosLuz).
 const puntos = [
   { x: "6%", y: "20%", t: 3, c: "#B48CFF", o: 0.6 },
   { x: "46%", y: "12%", t: 2, c: "#7AA2FF", o: 0.6 },
@@ -26,17 +27,8 @@ const puntos = [
   class="portada relative isolate flex min-h-[calc(100svh-4rem)] items-center overflow-hidden px-7 py-16 lg:min-h-[calc(100svh-6rem)] lg:px-margen lg:pb-20 lg:pt-10"
   aria-labelledby="titulo-portada"
 >
-  <!-- Puntos de luz decorativos -->
-  <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10">
-    {
-      puntos.map((p) => (
-        <span
-          class="punto absolute rounded-full"
-          style={`left:${p.x};top:${p.y};width:${p.t}px;height:${p.t}px;background:${p.c};opacity:${p.o};box-shadow:0 0 ${p.t * 4}px ${p.c}`}
-        />
-      ))
-    }
-  </div>
+  <!-- Puntos de luz decorativos (flotan desde NS-37) -->
+  <PuntosLuz puntos={puntos} semilla={7} />
 
   <div
     class="mx-auto flex w-full flex-col items-center gap-7 text-center lg:grid lg:grid-cols-12 lg:items-center lg:gap-x-6 lg:text-left"

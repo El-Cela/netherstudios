@@ -4,6 +4,7 @@ import BaseLayout from "./BaseLayout.astro";
 import Encabezado from "../components/Encabezado.astro";
 import PiePagina from "../components/PiePagina.astro";
 import WhatsAppFlotante from "../components/WhatsAppFlotante.astro";
+import Movimiento from "../components/Movimiento.astro";
 
 interface Props {
   title: string;
@@ -31,4 +32,5 @@ const { title, description, mensajeWhatsApp, sinWhatsAppFlotante = false, noinde
   </main>
   <PiePagina />
   {!sinWhatsAppFlotante && <WhatsAppFlotante mensaje={mensajeWhatsApp} />}
+  <Movimiento />
 </BaseLayout>

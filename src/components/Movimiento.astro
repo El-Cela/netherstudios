@@ -1,0 +1,127 @@
+---
+// NS-37 · Animaciones suaves de todo el sitio:
+// 1. Las secciones aparecen despacio al hacer scroll.
+// 2. En computadora, un brillo lila muy tenue sigue al cursor.
+// 3. La medusa de la portada flota despacio.
+// Nada de esto ocurre si la persona tiene activado "reducir movimiento", y sin JavaScript todo se ve normal.
+---
+
+<div aria-hidden="true" class="brillo-cursor" data-brillo-cursor></div>
+
+<style is:global>
+  /* 1. Aparecer al hacer scroll (solo si JavaScript está activo y se permite movimiento) */
+  .con-movimiento [data-aparecer] {
+    opacity: 0;
+    transform: translateY(1.5rem);
+    transition:
+      opacity 0.8s ease-out,
+      transform 0.8s ease-out;
+  }
+  .con-movimiento [data-aparecer].visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* 2. Brillo que sigue al cursor */
+  .brillo-cursor {
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 0;
+    width: 32rem;
+    height: 32rem;
+    margin: -16rem 0 0 -16rem;
+    border-radius: 9999px;
+    background: radial-gradient(circle, rgb(180 140 255 / 0.07), transparent 65%);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.6s ease;
+  }
+  .brillo-cursor.activo {
+    opacity: 1;
+  }
+
+  /* 3. La medusa flota */
+  .con-movimiento .medusa {
+    animation: medusa-flota 7s ease-in-out infinite;
+  }
+  @keyframes medusa-flota {
+    0%,
+    100% {
+      translate: 0 0;
+    }
+    50% {
+      translate: 0 -0.75rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .brillo-cursor {
+      display: none;
+    }
+    .con-movimiento .medusa {
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  const sinMovimiento = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (!sinMovimiento) {
+    document.documentElement.classList.add("con-movimiento");
+
+    // 1. Secciones que aparecen: todas las del contenido, menos la primera (que ya se ve al cargar)
+    const secciones = document.querySelectorAll<HTMLElement>("main > section:not(:first-child), main > article > div");
+    const observador = new IntersectionObserver(
+      (entradas) => {
+        entradas.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.classList.add("visible");
+            observador.unobserve(e.target);
+          }
+        });
+      },
+      { rootMargin: "0px 0px -10% 0px" },
+    );
+    secciones.forEach((s) => {
+      // Lo que ya está en pantalla al cargar no se esconde
+      if (s.getBoundingClientRect().top < innerHeight * 0.9) return;
+      s.setAttribute("data-aparecer", "");
+      observador.observe(s);
+    });
+
+    // 2. Brillo del cursor: solo con mouse, y con un retraso suave
+    const brillo = document.querySelector<HTMLElement>("[data-brillo-cursor]");
+    if (brillo && matchMedia("(pointer: fine)").matches) {
+      let x = innerWidth / 2,
+        y = innerHeight / 2,
+        bx = x,
+        by = y,
+        corriendo = false;
+
+      const mover = () => {
+        bx += (x - bx) * 0.08;
+        by += (y - by) * 0.08;
+        brillo.style.transform = `translate(${bx}px, ${by}px)`;
+        if (Math.abs(x - bx) > 0.5 || Math.abs(y - by) > 0.5) requestAnimationFrame(mover);
+        else corriendo = false;
+      };
+
+      addEventListener(
+        "pointermove",
+        (e) => {
+          x = e.clientX;
+          y = e.clientY;
+          brillo.classList.add("activo");
+          if (!corriendo) {
+            corriendo = true;
+            requestAnimationFrame(mover);
+          }
+        },
+        { passive: true },
+      );
+      document.addEventListener("pointerleave", () => brillo.classList.remove("activo"));
+    }
+  }
+</script>

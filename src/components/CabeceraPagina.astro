@@ -1,5 +1,7 @@
 ---
 // Cabecera de las páginas interiores: etiqueta, título y una línea. Mismo fondo de profundidad que Inicio.
+import PuntosLuz from "./PuntosLuz.astro";
+
 interface Props {
   etiqueta: string;
   titulo: string;
@@ -9,7 +11,8 @@ interface Props {
 const { etiqueta, titulo, subtitulo } = Astro.props;
 ---
 
-<section class="cabecera px-7 pb-12 pt-18 lg:grid lg:grid-cols-12 lg:gap-x-6 lg:px-margen lg:pb-24 lg:pt-35">
+<section class="cabecera relative isolate overflow-hidden px-7 pb-12 pt-18 lg:grid lg:grid-cols-12 lg:gap-x-6 lg:px-margen lg:pb-24 lg:pt-35">
+  <PuntosLuz cantidad={7} semilla={titulo.length} />
   <div class="flex flex-col gap-4 lg:col-span-8 lg:gap-6">
     <p class="text-etiqueta font-semibold uppercase text-tenue">{etiqueta}</p>
     <h1 class="text-titulo-1 text-balance">{titulo}</h1>
