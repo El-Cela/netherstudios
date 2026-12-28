@@ -1,25 +1,23 @@
 ---
 // Plantilla de todas las páginas públicas: encabezado, contenido, pie y WhatsApp.
-import BaseLayout from "./BaseLayout.astro";
+import BaseLayout, { type SeoProps } from "./BaseLayout.astro";
 import Encabezado from "../components/Encabezado.astro";
 import PiePagina from "../components/PiePagina.astro";
 import WhatsAppFlotante from "../components/WhatsAppFlotante.astro";
 import Movimiento from "../components/Movimiento.astro";
 
-interface Props {
-  title: string;
-  description?: string;
+interface Props extends SeoProps {
   /** Mensaje que llega ya escrito al tocar WhatsApp desde esta página. */
   mensajeWhatsApp?: string;
   /** En Contacto WhatsApp ya es el botón principal, así que se oculta el flotante. */
   sinWhatsAppFlotante?: boolean;
-  noindex?: boolean;
 }
 
-const { title, description, mensajeWhatsApp, sinWhatsAppFlotante = false, noindex } = Astro.props;
+const { mensajeWhatsApp, sinWhatsAppFlotante = false, ...seo } = Astro.props;
 ---
 
-<BaseLayout title={title} description={description} noindex={noindex}>
+<BaseLayout {...seo}>
+  <slot name="head" slot="head" />
   <a
     href="#contenido"
     class="sr-only z-50 rounded-boton bg-lila px-4 py-2 font-semibold text-fondo focus:not-sr-only focus:fixed focus:left-4 focus:top-4"

@@ -29,7 +29,14 @@ const datos = [
 ].filter(Boolean) as { termino: string; valor: string }[];
 ---
 
-<SitioLayout title={`${d.titulo} · NetherStudios`} description={d.descripcion} mensajeWhatsApp={mensaje}>
+<SitioLayout
+  title={`${d.titulo} · NetherStudios`}
+  description={d.descripcion}
+  mensajeWhatsApp={mensaje}
+  tipo="article"
+  imagen={d.portada}
+  imagenAlt={d.portadaAlt}
+>
   <!-- Encabezado del caso -->
   <section class="flex flex-col gap-3.5 px-7 pb-10 pt-6 lg:grid lg:grid-cols-12 lg:gap-x-6 lg:gap-y-6 lg:px-margen lg:pb-20 lg:pt-18">
     <div class="lg:col-span-12">

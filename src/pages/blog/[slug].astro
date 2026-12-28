@@ -35,7 +35,16 @@ const { Content } = await render(articulo);
 const mensaje = `Hola, leí su artículo "${d.titulo}" y tengo una pregunta.`;
 ---
 
-<SitioLayout title={`${d.titulo} · NetherStudios`} description={d.descripcion} mensajeWhatsApp={mensaje}>
+<SitioLayout
+  title={`${d.titulo} · NetherStudios`}
+  description={d.descripcion}
+  mensajeWhatsApp={mensaje}
+  tipo="article"
+  publicado={d.fecha}
+  modificado={d.actualizado}
+  imagen={d.portada}
+  imagenAlt={d.portadaAlt}
+>
   <article>
     <header class="flex flex-col gap-6 px-7 pb-10 pt-6 lg:grid lg:grid-cols-12 lg:gap-x-6 lg:px-margen lg:py-18">
       <div class="lg:col-span-12">
