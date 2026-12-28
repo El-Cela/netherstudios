@@ -1,0 +1,45 @@
+---
+// NS-35 · Lista de noticias y juegos. Oculta del menú y de Google hasta activar `secciones.noticias`.
+import SitioLayout from "../layouts/SitioLayout.astro";
+import CabeceraPagina from "../components/CabeceraPagina.astro";
+import { sitio } from "../config/sitio";
+import { obtenerNoticias, enlaceNoticia } from "../lib/noticias";
+import { formatearFecha, fechaISO } from "../lib/blog";
+
+const noticias = await obtenerNoticias();
+---
+
+<SitioLayout
+  title="Noticias y juegos · NetherStudios"
+  description="Novedades de NetherStudios y los juegos que creamos."
+  noindex={!sitio.secciones.noticias}
+>
+  <CabeceraPagina etiqueta="Noticias" titulo="Novedades y juegos" />
+  <section aria-label="Noticias" class="px-7 pb-18 lg:px-margen lg:pb-seccion">
+    {
+      noticias.length === 0 ? (
+        <p class="text-destacado text-tenue">Muy pronto.</p>
+      ) : (
+        <ul class="border-b border-linea">
+          {noticias.map((n) => (
+            <li>
+              <article class="group relative flex flex-col gap-2 border-t border-linea py-6 lg:grid lg:grid-cols-12 lg:items-center lg:gap-x-6 lg:py-9">
+                <p class="text-etiqueta font-semibold uppercase text-lila lg:col-span-3">
+                  {n.data.tipo === "juego" ? "Juego" : "Noticia"}
+                </p>
+                <h2 class="text-destacado leading-snug lg:col-span-7 lg:text-titulo-3">
+                  <a href={enlaceNoticia(n)} class="text-texto no-underline after:absolute after:inset-0">
+                    {n.data.titulo}
+                  </a>
+                </h2>
+                <time datetime={fechaISO(n.data.fecha)} class="text-etiqueta text-tenue lg:col-span-2 lg:text-pequeno">
+                  {formatearFecha(n.data.fecha)}
+                </time>
+              </article>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+  </section>
+</SitioLayout>

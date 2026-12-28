@@ -4,7 +4,7 @@ descripcion: Tus clientes te buscan en el celular antes de visitarte. Te explica
 fecha: 2027-04-19
 categoria: sitios-web
 # Quita esta línea cuando revises el artículo y quieras publicarlo
-borrador: true
+borrador: false
 ---
 
 Piensa en la última vez que buscaste un lugar para comer, un taller o un dentista. Lo más probable es que sacaste el celular y lo buscaste en Google antes de ir. Tus clientes hacen lo mismo. Si tu negocio no aparece, o aparece sin información clara, esa persona termina comprándole a otro.

@@ -67,4 +67,24 @@ const blog = defineCollection({
     }),
 });
 
-export const collections = { proyectos, blog };
+// NS-35 · Sección futura de noticias y juegos. Está oculta: no sale en el menú y Google no la indexa
+// hasta que actives `secciones.noticias` en src/config/sitio.ts.
+const noticias = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/noticias" }),
+  schema: ({ image }) =>
+    z.object({
+      titulo: z.string(),
+      descripcion: z.string().max(170),
+      fecha: z.coerce.date(),
+      /** "noticia" para novedades; "juego" para un juego que hiciste o recomiendas. */
+      tipo: z.enum(["noticia", "juego"]).default("noticia"),
+      /** Solo para juegos: dónde se juega o descarga (itch.io, Play Store, etc.). */
+      enlace: z.string().url().optional(),
+      plataformas: z.array(z.string()).default([]),
+      portada: image().optional(),
+      portadaAlt: z.string().default(""),
+      borrador: z.boolean().default(false),
+    }),
+});
+
+export const collections = { proyectos, blog, noticias };
