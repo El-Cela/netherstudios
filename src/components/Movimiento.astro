@@ -73,10 +73,19 @@
 
     // 1. Secciones que aparecen: todas las del contenido, menos la primera (que ya se ve al cargar)
     const secciones = document.querySelectorAll<HTMLElement>("main > section:not(:first-child), main > article > div");
+    // El primer aviso del observador dice qué ya está en pantalla: eso se queda visible.
+    // Lo que está más abajo se esconde y aparece al llegar. Así no hay que medir la página al cargar.
+    const vistos = new WeakSet<Element>();
     const observador = new IntersectionObserver(
       (entradas) => {
         entradas.forEach((e) => {
-          if (e.isIntersecting) {
+          const primera = !vistos.has(e.target);
+          vistos.add(e.target);
+          if (primera && e.isIntersecting) {
+            observador.unobserve(e.target);
+          } else if (primera) {
+            e.target.setAttribute("data-aparecer", "");
+          } else if (e.isIntersecting) {
             e.target.classList.add("visible");
             observador.unobserve(e.target);
           }
@@ -84,12 +93,7 @@
       },
       { rootMargin: "0px 0px -10% 0px" },
     );
-    secciones.forEach((s) => {
-      // Lo que ya está en pantalla al cargar no se esconde
-      if (s.getBoundingClientRect().top < innerHeight * 0.9) return;
-      s.setAttribute("data-aparecer", "");
-      observador.observe(s);
-    });
+    secciones.forEach((s) => observador.observe(s));
 
     // 2. Brillo del cursor: solo con mouse, y con un retraso suave
     const brillo = document.querySelector<HTMLElement>("[data-brillo-cursor]");

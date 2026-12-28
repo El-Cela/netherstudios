@@ -5,6 +5,8 @@ import tailwindcss from "@tailwindcss/vite";
 // https://astro.build/config
 export default defineConfig({
   site: "https://netherstudios.com.mx",
+  // NS-42: el CSS (unos 7 KB) va dentro de cada página, así no se espera una descarga extra
+  build: { inlineStylesheets: "always" },
 
   // Fuentes autoalojadas: Astro las descarga al compilar
   // y las sirve desde el propio sitio (carpeta _astro/fonts).

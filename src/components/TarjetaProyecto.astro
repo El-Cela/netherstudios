@@ -22,6 +22,8 @@ interface Props {
   proporcion?: "4/3" | "4/5" | "3/4" | "1/1";
   /** Carga inmediata para la primera tarjeta visible; las demás cargan al bajar. */
   prioridad?: boolean;
+  /** Nivel del título: 3 dentro de una sección con h2 (Inicio); 2 si va directo bajo el h1 (Portafolio). */
+  nivel?: 2 | 3;
   class?: string;
 }
 
@@ -36,9 +38,11 @@ const {
   etiquetas = [],
   proporcion = "4/3",
   prioridad = false,
+  nivel = 3,
   class: clase,
 } = Astro.props;
 
+const Titulo = nivel === 2 ? "h2" : "h3";
 const aspecto = { "4/3": "aspect-[4/3]", "4/5": "aspect-[4/5]", "3/4": "aspect-[3/4]", "1/1": "aspect-square" }[proporcion];
 ---
 
@@ -76,21 +80,21 @@ const aspecto = { "4/3": "aspect-[4/3]", "4/5": "aspect-[4/5]", "3/4": "aspect-[
     estilo === "simple" ? (
       <div class="flex flex-col gap-1">
         {etiqueta && <p class="mb-1 text-etiqueta font-semibold uppercase text-lila">{etiqueta}</p>}
-        <h3 class="text-titulo-3">
+        <Titulo class="text-titulo-3">
           <a href={href} class="text-texto no-underline after:absolute after:inset-0 after:rounded-tarjeta">
             {titulo}
           </a>
-        </h3>
+        </Titulo>
         <p class="text-tenue">{tipo}</p>
       </div>
     ) : (
       <div class="flex flex-col gap-2">
         <p class="text-etiqueta font-semibold uppercase text-tenue">{tipo}</p>
-        <h3 class="text-titulo-3">
+        <Titulo class="text-titulo-3">
           <a href={href} class="text-texto no-underline after:absolute after:inset-0 after:rounded-tarjeta">
             {titulo}
           </a>
-        </h3>
+        </Titulo>
         {etiquetas.length > 0 && (
           <ul class="mt-2 flex flex-wrap gap-2" aria-label="Tecnologías">
             {etiquetas.map((e) => (

@@ -12,7 +12,6 @@ const activo = Boolean(ga4Id) && import.meta.env.PROD;
 {
   activo && (
     <>
-      <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${ga4Id}`} />
       <script is:inline define:vars={{ ga4Id }}>
         window.dataLayer = window.dataLayer || [];
         function gtag() {
@@ -21,6 +20,17 @@ const activo = Boolean(ga4Id) && import.meta.env.PROD;
         window.gtag = gtag;
         gtag("js", new Date());
         gtag("config", ga4Id);
+
+        // NS-42: el script de Google (unos 180 KB) se descarga cuando la página ya terminó de cargar,
+        // para que no frene la primera vista. Los eventos que pasen antes se guardan en la fila y se mandan después.
+        function cargarGA() {
+          var s = document.createElement("script");
+          s.async = true;
+          s.src = "https://www.googletagmanager.com/gtag/js?id=" + ga4Id;
+          document.head.appendChild(s);
+        }
+        if (document.readyState === "complete") setTimeout(cargarGA, 1500);
+        else addEventListener("load", function () { setTimeout(cargarGA, 1500); });
 
         // Un solo "escucha" para todos los clics del sitio
         document.addEventListener("click", function (e) {
